@@ -31,8 +31,11 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 	ITM_DELETE_GAME_OBJ, // Delete the game object in the cell
 	ITM_SAVE_GRID,       // Saving information of the designed grid
 	ITM_OPEN_GRID,       // Open a saved grid from a file and re-drawing it
-
-	DESIGN_ITM_COUNT	// Number of items in Design Mode
+	
+	    //ITM_CANCEL,
+	DESIGN_ITM_COUNT,	// Number of items in Design Mode
+	ITM_CANCEL=DESIGN_ITM_COUNT,
+	
 };
 
 //TODO:DONE
@@ -69,6 +72,7 @@ struct UI_Info	// User Interface Info
 
 	color CellColor_HasCard;	// Cell color if it has a program card
 	color CellColor_NoCard;		// Cell color if empty
+	color CellColor_NoCard2;
 
 	color ToolBarColor;			// Toolbar background color
 	color StatusBarColor;		// Statusbar background color

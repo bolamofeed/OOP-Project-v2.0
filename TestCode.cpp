@@ -92,6 +92,7 @@ int main()
 		
 		case ADD_CARD:
 			pOut->PrintMessage("Action: ADD_CARD selected.");
+			pOut->Create_Cancel();
 			break;
 		case TO_PLAY_MODE:
 			pOut->PrintMessage("Action: TO_PLAY_MODE selected.");
@@ -107,22 +108,28 @@ int main()
 			break;
 		case ADD_ELEVATOR:
 			pOut->PrintMessage("Action: ADD_ELEVATOR selected.");
+			pOut->Create_Cancel();
 			break;
 		
 		case COPY_CARD:
 			pOut->PrintMessage("Action: COPY_CARD selected.");
+			pOut->Create_Cancel();
 			break;
 		case CUT_CARD:
 			pOut->PrintMessage("Action: CUT_CARD selected.");
+			pOut->Create_Cancel();
 			break;
 		case PASTE_CARD:
 			pOut->PrintMessage("Action: PASTE_CARD selected.");
+			pOut->Create_Cancel();
 			break;
 		case EDIT_CARD:
 			pOut->PrintMessage("Action: EDIT_CARD selected.");
+			pOut->Create_Cancel();
 			break;
 		case DELETE_GAME_OBJ:
 			pOut->PrintMessage("Action: DELETE_GAME_OBJ selected.");
+			pOut->Create_Cancel();
 			break;
 		case SAVE_GRID:
 			pOut->PrintMessage("Action: SAVE_GRID selected.");
@@ -130,9 +137,14 @@ int main()
 		case OPEN_GRID:
 			pOut->PrintMessage("Action: OPEN_GRID selected.");
 			break;
+		case CANCEL:
+			pOut->Delete_Cancel();
+			pOut->PrintMessage("Item Canceled");
+			break;
 		case EMPTY:
 			pOut->PrintMessage("Action: EMPTY selected.");
 			break;
+		
 		case INPUT_DICE_VALUE:
 			pOut->PrintMessage("Action: INPUT_DICE_VALUE selected.");
 			break;
@@ -147,6 +159,7 @@ int main()
 			break;
 		case EXIT:
 			break;
+		
 		default:
 			pOut->PrintMessage("Action: GRID_AREA or STATUS clicked.");
 			break;

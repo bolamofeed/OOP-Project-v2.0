@@ -19,6 +19,7 @@ enum ActionType // Supported user actions
 	OPEN_GRID,       // Open a saved grid from a file and re-drawing it
 	EXIT,			// Exit Application
 	TO_PLAY_MODE,	// Switch to Mainframe Play Mode
+	CANCEL,
 
 
 	// [2] Actions of Play Mode
@@ -28,9 +29,11 @@ enum ActionType // Supported user actions
 	TO_DESIGN_MODE,	// Switch back to Design Mode
 
 	// [3] Navigation / Click Areas
+	
 	EMPTY,			// Toolbar empty space
 	GRID_AREA,		// Mainframe Grid Click Area
 	STATUS,   // Status Bar Click Area
+	
 
 };
 

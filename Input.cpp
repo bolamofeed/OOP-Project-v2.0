@@ -59,9 +59,12 @@ ActionType Input::GetUserAction() const
 	// Design Mode UI Handling
 	if ( UI.InterfaceMode == MODE_DESIGN )	
 	{
+		bool canceled = false;
 		if ( y >= 0 && y < UI.ToolBarHeight)
 		{	
 			int ClickedItemOrder = (x / UI.MenuItemWidth);
+			
+			
 
 			switch (ClickedItemOrder)
 			{
@@ -77,9 +80,11 @@ ActionType Input::GetUserAction() const
 			case ITM_DELETE_GAME_OBJ:return DELETE_GAME_OBJ;
 			case ITM_SAVE_GRID:return SAVE_GRID;
 			case ITM_OPEN_GRID:return OPEN_GRID;
+			case ITM_CANCEL:return CANCEL;
 			default: return EMPTY;	
 			}							
 		}
+
 
 		if ( (y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
 		{

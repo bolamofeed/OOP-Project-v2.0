@@ -129,7 +129,22 @@
     </Bscmake>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CellPosition.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Action.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\AddCardAction.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\AddElevatorAction.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\ApplicationManager.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Card.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\CardOne.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Cell.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\CellPosition.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Elevator.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\GameObject.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Grid.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Input.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Main.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Output.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Player.cpp" />
+    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\RollDiceAction.cpp" />
     <ClCompile Include="CellPosition_test.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </ClCompile>
@@ -169,8 +184,6 @@
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant1.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant2.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jutils.c" />
-    <ClCompile Include="Input.cpp" />
-    <ClCompile Include="Output.cpp" />
     <ClCompile Include="Output_test.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </ClCompile>
@@ -179,7 +192,23 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="CellPosition.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Action.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\AddCardAction.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\AddElevatorAction.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\ApplicationManager.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Card.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\CardOne.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Cell.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\CellPosition.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\DEFS.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Elevator.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\GameObject.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Grid.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Input.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Output.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Player.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\RollDiceAction.h" />
+    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\UI_Info.h" />
     <ClInclude Include="CMUgraphicsLib\auxil.h" />
     <ClInclude Include="CMUgraphicsLib\CMUgraphics.h" />
     <ClInclude Include="CMUgraphicsLib\colors.h" />
@@ -200,10 +229,6 @@
     <ClInclude Include="CMUgraphicsLib\jpeg\jpegint.h" />
     <ClInclude Include="CMUgraphicsLib\jpeg\jpeglib.h" />
     <ClInclude Include="CMUgraphicsLib\jpeg\jversion.h" />
-    <ClInclude Include="DEFS.h" />
-    <ClInclude Include="Input.h" />
-    <ClInclude Include="Output.h" />
-    <ClInclude Include="UI_Info.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

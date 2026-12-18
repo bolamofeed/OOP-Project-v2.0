@@ -15,30 +15,43 @@ CellPosition::CellPosition (int v, int h)
 	SetVCell(v);
 	SetHCell(h);
 }
+//new
+CellPosition::CellPosition(int x, int y)
+{
+
+	if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
+	{
+		int v = (y - UI.ToolBarHeight) / UI.CellHeight;
+		int h = x / UI.CellWidth;
+
+		SetVCell(v);
+		SetHCell(h);
+	}
+}
+//new
+CellPosition::CellPosition(const CellPosition& other)
+{
+	this->SetHCell(other.hCell);
+	this->SetVCell(other.vCell);
+}
 
 CellPosition::CellPosition (int cellNum)
 {
 	(*this) = GetCellPositionFromNum(cellNum);
 }
 
-//TODO:DONE
+//TODO
 bool CellPosition::SetVCell(int v) 
 {
-	if (v >= 0 && v <= 8) {
-		vCell = v;
-		return true;
-	}
-	return false;
+	return true;
+	
 }
 
-//TODO:DONE
+//TODO
 bool CellPosition::SetHCell(int h) 
 {
-	if (h >= 0 && h <= 10) {
-		hCell = h;
-		return true;
-	}
-	return false;
+	return true;
+	
 }
 
 int CellPosition::VCell() const 
@@ -51,12 +64,10 @@ int CellPosition::HCell() const
 	return hCell;
 }
 
-//TODO:DONE
+//TODO
 bool CellPosition::IsValidCell() const 
 {
-	if(vCell>=0&&vCell<=8&&hCell>=0&&hCell<=10)
 	return true;
-	return false;
 }
 
 int CellPosition::GetCellNum() const
@@ -64,32 +75,22 @@ int CellPosition::GetCellNum() const
 	return GetCellNumFromPosition(*this);
 }
 
-//TODO:DONE
+//TODO
 int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 {
 	int x=0;
-	x = (8 - cellPosition.VCell()) * 11 + cellPosition.HCell() + 1;
 	return x;
 }
 
-//TODO:DONE
+//TODO
 CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
-	if (cellNum < 1 || cellNum>99)return CellPosition();
 	CellPosition cellPos(0, 0);
-	int horiz = (cellNum - 1) % 11;
-	cellPos.SetVCell(8 - ((cellNum - horiz -1) / 11));
-	cellPos.SetHCell(horiz);
 	return cellPos;
 }
 
-//TODO:DONE
+//TODO
 void CellPosition::AddCellNum (int addedNum)
 {
-	addedNum += GetCellNumFromPosition(*this);
-	if (addedNum > 99)addedNum = 99;
-	CellPosition newCell = GetCellPositionFromNum(addedNum);
-	vCell = newCell.VCell();
-	hCell = newCell.HCell();
-
+	
 }

@@ -37,8 +37,7 @@ public:
 	void DrawCell(const CellPosition & cellpos, int cardNum=-1) const;	
 	void DrawPlayer(const CellPosition & cellpos, int playerNum, color playerColor) const;  
 	void DrawElevator(const CellPosition & elevCell) const;
-	void Create_Cancel();
-	void Delete_Cancel();
+
 	~Output();
 };
 

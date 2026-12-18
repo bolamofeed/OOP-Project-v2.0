@@ -1,8 +1,6 @@
 #include "Input.h"
 #include "Output.h"
 #include <string>
-#include<iostream>
-using namespace std;
 
 Input::Input(window* pW) 
 {
@@ -48,7 +46,7 @@ int Input::GetInteger(Output *pO) const
 	}
 }
 
-//TODO:DONE
+//TODO
 ActionType Input::GetUserAction() const
 {	
 	//Complete the function
@@ -59,32 +57,18 @@ ActionType Input::GetUserAction() const
 	// Design Mode UI Handling
 	if ( UI.InterfaceMode == MODE_DESIGN )	
 	{
-		bool canceled = false;
 		if ( y >= 0 && y < UI.ToolBarHeight)
 		{	
 			int ClickedItemOrder = (x / UI.MenuItemWidth);
-			
-			
 
 			switch (ClickedItemOrder)
 			{
 			
 			case ITM_EXIT: return EXIT;
-			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
-			case ITM_ADD_ELEVATOR: return ADD_ELEVATOR;
-			case ITM_ADD_CARD:return ADD_CARD;
-			case ITM_COPY_CARD:return COPY_CARD;
-			case ITM_CUT_CARD:return CUT_CARD;
-			case ITM_PASTE_CARD:return PASTE_CARD;
-			case ITM_EDIT_CARD:return EDIT_CARD;
-			case ITM_DELETE_GAME_OBJ:return DELETE_GAME_OBJ;
-			case ITM_SAVE_GRID:return SAVE_GRID;
-			case ITM_OPEN_GRID:return OPEN_GRID;
-			case ITM_CANCEL:return CANCEL;
-			default: return EMPTY;	
-			}							
+			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;			
+			default: return EMPTY;
+			}
 		}
-
 
 		if ( (y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
 		{
@@ -96,43 +80,34 @@ ActionType Input::GetUserAction() const
 	// Play Mode UI Handling
 	else	
 	{
-	
-			if (y >= 0 && y < UI.ToolBarHeight)
-			{
-				int ClickedItemOrder = (x / UI.MenuItemWidth);
-
-				switch (ClickedItemOrder) {
-				case ITM_EXIT_PLAY: return EXIT;
-				case ITM_SWITCH_TO_DESIGN_MODE:return TO_DESIGN_MODE;
-				case ITM_ROLL_DICE:	return ROLL_DICE;
-				case ITM_INPUT_DICE_VALUE: return INPUT_DICE_VALUE;
-				case ITM_NEW_GAME:return NEW_GAME;
-				default: return EMPTY;
-				}
-			}
+		
 
 		
-		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
-		{
-			return GRID_AREA;
-		}
 		return STATUS;
 	}	
 }
 
-//TODO:DONE
+//TODO
 CellPosition Input::GetCellClicked() const
 {
 	int x, y;
 	pWind->WaitMouseClick(x, y);
+
 	CellPosition cellPos;
-	if (y >= UI.ToolBarHeight && y < (UI.height - UI.StatusBarHeight) && x >= 0 && x < UI.width) {
-		x = x / UI.CellWidth;
-		y = (y - UI.ToolBarHeight) / UI.CellHeight;
-		cellPos.SetHCell(x);
-		cellPos.SetVCell(y);
-		return cellPos;
+
+	//Complete the function
+
+	return cellPos;
+}
+//new complete the function according to your cancel icon place
+bool IsCancel(int x, int y)
+{
+
+	if (y >= 0 && y < UI.ToolBarHeight)
+	{
+		int ClickedItemOrder = (x / UI.MenuItemWidth);
+
+		return true;
 	}
-		return cellPos;
-		
+	return false;
 }

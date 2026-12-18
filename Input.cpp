@@ -52,10 +52,8 @@ int Input::GetInteger(Output *pO) const
 ActionType Input::GetUserAction() const
 {	
 	//Complete the function
-
 	int x = -1, y = -1;
-	GetPointClicked(x, y); 
-
+	GetPointClicked(x, y);
 	// Design Mode UI Handling
 	if ( UI.InterfaceMode == MODE_DESIGN )	
 	{
@@ -68,7 +66,7 @@ ActionType Input::GetUserAction() const
 
 			switch (ClickedItemOrder)
 			{
-			
+
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
 			case ITM_ADD_ELEVATOR: return ADD_ELEVATOR;
@@ -82,7 +80,7 @@ ActionType Input::GetUserAction() const
 			case ITM_OPEN_GRID:return OPEN_GRID;
 			case ITM_CANCEL:return CANCEL;
 			default: return EMPTY;	
-			}							
+			}
 		}
 
 
@@ -110,8 +108,9 @@ ActionType Input::GetUserAction() const
 				default: return EMPTY;
 				}
 			}
-
 		
+
+
 		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
 		{
 			return GRID_AREA;
@@ -125,6 +124,7 @@ CellPosition Input::GetCellClicked() const
 {
 	int x, y;
 	pWind->WaitMouseClick(x, y);
+
 	CellPosition cellPos;
 	if (y >= UI.ToolBarHeight && y < (UI.height - UI.StatusBarHeight) && x >= 0 && x < UI.width) {
 		x = x / UI.CellWidth;
@@ -135,4 +135,17 @@ CellPosition Input::GetCellClicked() const
 	}
 		return cellPos;
 		
+
+}
+//new complete the function according to your cancel icon place
+bool IsCancel(int x, int y)
+{
+
+	if (y >= 0 && y < UI.ToolBarHeight)
+	{
+		int ClickedItemOrder = (x / UI.MenuItemWidth);
+
+		return true;
+	}
+	return false;
 }

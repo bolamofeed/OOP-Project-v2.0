@@ -19,7 +19,7 @@ enum GUI_MODE		// Graphical user interface mode
 //TODO:DONE 
 enum DESIGN_MODE_ITEMS // Items of Design Mode
 {
-	
+
 	ITM_EXIT,              // Exit Application
 	ITM_SWITCH_TO_PLAY_MODE,
 	ITM_ADD_ELEVATOR,	// Add Elevator Action (replaces Ladder)
@@ -36,6 +36,8 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 	DESIGN_ITM_COUNT,	// Number of items in Design Mode
 	ITM_CANCEL=DESIGN_ITM_COUNT,
 	
+
+	
 };
 
 //TODO:DONE
@@ -46,8 +48,9 @@ enum PLAY_MODE_ITEMS // Items of Play Mode
 	ITM_ROLL_DICE,
 	ITM_INPUT_DICE_VALUE,
 	ITM_NEW_GAME,
-	
 
+
+	
 
 	PLAY_ITM_COUNT		// Number of items in Play Mode
 };
@@ -63,10 +66,10 @@ struct UI_Info	// User Interface Info
 		StatusBarHeight,		// Status Bar Height
 		ToolBarHeight,			// Tool Bar Height
 		MenuItemWidth;			// Width of each item in toolbar menu
-	
+
 	int CellHeight;				// Height of 1 CELL
 	int CellWidth;				// Width of 1 CELL
-	
+
 	color MsgColor;				// Messages color (statusbar)
 	color PlayerInfoColor;		// Players' Info color (toolbar right)
 
@@ -87,7 +90,7 @@ struct UI_Info	// User Interface Info
 
 	int ElevatorXOffset;		// Horizontal space offset for elevator
 	int ElevatorYOffset;		// Vertical space offset for elevator
-	
+
 
 	color PlayerColors[MaxPlayerCount];	//  colors for GridRunners 1 to 4
 

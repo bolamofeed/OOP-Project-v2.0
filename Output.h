@@ -12,7 +12,7 @@ class Output
 {
 private:	
 	window* pWind;
-	
+
 	int GetCellStartX(const CellPosition & cellpos) const;
 	int GetCellStartY(const CellPosition & cellpos) const;
 
@@ -30,7 +30,7 @@ public:
 
 	void CreateDesignModeToolBar() const;
 	void CreatePlayModeToolBar() const;
-	
+
 	void PrintMessage(string msg) const;
 	void PrintPlayersInfo(string info);
 
@@ -39,6 +39,7 @@ public:
 	void DrawElevator(const CellPosition & elevCell) const;
 	void Create_Cancel();
 	void Delete_Cancel();
+
 	~Output();
 };
 

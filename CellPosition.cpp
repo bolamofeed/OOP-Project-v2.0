@@ -1,3 +1,17 @@
+#include "CellPosition.h"
+#include "UI_Info.h"
+
+CellPosition::CellPosition () 
+{
+	vCell = -1; 
+	hCell = -1; 
+}
+
+CellPosition::CellPosition (int v, int h)
+{ 
+	vCell = -1; 
+	hCell = -1; 
+
 	SetVCell(v);
 	SetHCell(h);
 }
@@ -52,11 +66,17 @@ bool CellPosition::SetHCell(int h)
 }
 
 int CellPosition::VCell() const 
+{
+	return vCell;
+}
+
+int CellPosition::HCell() const 
+{
 	return hCell;
 }
 
 //TODO:DONE
-//TODO
+
 bool CellPosition::IsValidCell() const 
 {
 	if(vCell>=0&&vCell<=8&&hCell>=0&&hCell<=10)
@@ -70,6 +90,7 @@ int CellPosition::GetCellNum() const
 }
 
 //TODO:DONE
+
 int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 {
 	int x=0;
@@ -78,6 +99,7 @@ int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 }
 
 //TODO:DONE
+
 CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
 	if (cellNum < 1 || cellNum>99)return CellPosition();
@@ -89,6 +111,7 @@ CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 }
 
 //TODO:DONE
+
 void CellPosition::AddCellNum (int addedNum)
 {
 	addedNum += GetCellNumFromPosition(*this);
@@ -96,4 +119,6 @@ void CellPosition::AddCellNum (int addedNum)
 	CellPosition newCell = GetCellPositionFromNum(addedNum);
 	vCell = newCell.VCell();
 	hCell = newCell.HCell();
+
+	
 }

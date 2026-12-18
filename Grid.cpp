@@ -22,25 +22,6 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
     }
 }
 
-Grid::~Grid()
-{
-    delete pIn;
-    delete pOut;
-
-    for (int i = NumVerticalCells - 1; i >= 0; i--)
-    {
-        for (int j = 0; j < NumHorizontalCells; j++)
-        {
-            delete CellList[i][j];
-        }
-    }
-
-    for (int i = 0; i < MaxPlayerCount; i++)
-    {
-        delete PlayerList[i];
-    }
-}
-
 Cell* Grid::AddObjectToCell(GameObject * pNewObject)
 {
   
@@ -174,4 +155,20 @@ void Grid::PrintErrorMessage(string msg)
     int x, y;
     pIn->GetPointClicked(x, y);
     pOut->ClearStatusBar();
+}
+
+Grid::~Grid()
+{
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            delete CellList[i][j];
+        }
+    }
+
+    for (int i = 0; i < MaxPlayerCount; i++)
+    {
+        delete PlayerList[i];
+    }
 }

@@ -143,9 +143,11 @@ bool IsCancel(int x, int y)
 
 	if (y >= 0 && y < UI.ToolBarHeight)
 	{
+		
 		int ClickedItemOrder = (x / UI.MenuItemWidth);
 
-		return true;
+		if(ClickedItemOrder==11) return true;
+		 
 	}
 	return false;
 }

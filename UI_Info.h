@@ -16,21 +16,41 @@ enum GUI_MODE		// Graphical user interface mode
 	MODE_PLAY       // Play mode
 };
 
-//TODO 
+//TODO:DONE 
 enum DESIGN_MODE_ITEMS // Items of Design Mode
 {
-	
+
 	ITM_EXIT,              // Exit Application
 	ITM_SWITCH_TO_PLAY_MODE,
+	ITM_ADD_ELEVATOR,	// Add Elevator Action (replaces Ladder)
+	ITM_ADD_CARD,       // Add Program Card Action (Cards 1 - 13)
+	ITM_COPY_CARD,      // Copies a card to the clipboard
+	ITM_CUT_CARD,       // Cut a card to the clipboard
+	ITM_PASTE_CARD,     // Paste the card in the clipboard to the destination cell
+	ITM_EDIT_CARD,      // Edit the card values in the cell
+	ITM_DELETE_GAME_OBJ, // Delete the game object in the cell
+	ITM_SAVE_GRID,       // Saving information of the designed grid
+	ITM_OPEN_GRID,       // Open a saved grid from a file and re-drawing it
+	
+	    //ITM_CANCEL,
+	DESIGN_ITM_COUNT,	// Number of items in Design Mode
+	ITM_CANCEL=DESIGN_ITM_COUNT,
+	
 
-	DESIGN_ITM_COUNT	// Number of items in Design Mode
+	
 };
 
-//TODO
+//TODO:DONE
 enum PLAY_MODE_ITEMS // Items of Play Mode
 {
-	
+	ITM_EXIT_PLAY,
 	ITM_SWITCH_TO_DESIGN_MODE,
+	ITM_ROLL_DICE,
+	ITM_INPUT_DICE_VALUE,
+	ITM_NEW_GAME,
+
+
+	
 
 	PLAY_ITM_COUNT		// Number of items in Play Mode
 };
@@ -46,15 +66,16 @@ struct UI_Info	// User Interface Info
 		StatusBarHeight,		// Status Bar Height
 		ToolBarHeight,			// Tool Bar Height
 		MenuItemWidth;			// Width of each item in toolbar menu
-	
+
 	int CellHeight;				// Height of 1 CELL
 	int CellWidth;				// Width of 1 CELL
-	
+
 	color MsgColor;				// Messages color (statusbar)
 	color PlayerInfoColor;		// Players' Info color (toolbar right)
 
 	color CellColor_HasCard;	// Cell color if it has a program card
 	color CellColor_NoCard;		// Cell color if empty
+	color CellColor_NoCard2;
 
 	color ToolBarColor;			// Toolbar background color
 	color StatusBarColor;		// Statusbar background color
@@ -69,7 +90,7 @@ struct UI_Info	// User Interface Info
 
 	int ElevatorXOffset;		// Horizontal space offset for elevator
 	int ElevatorYOffset;		// Vertical space offset for elevator
-	
+
 
 	color PlayerColors[MaxPlayerCount];	//  colors for GridRunners 1 to 4
 

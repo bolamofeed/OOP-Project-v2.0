@@ -129,25 +129,14 @@
     </Bscmake>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Action.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\AddCardAction.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\AddElevatorAction.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\ApplicationManager.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Card.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\CardOne.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Cell.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\CellPosition.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Elevator.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\GameObject.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Grid.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Input.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Main.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Output.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\Player.cpp" />
-    <ClCompile Include="..\Phase2_Code_2026 - Copy\GUIClasses\RollDiceAction.cpp" />
-    <ClCompile Include="CellPosition_test.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    </ClCompile>
+    <ClCompile Include="Action.cpp" />
+    <ClCompile Include="AddCardAction.cpp" />
+    <ClCompile Include="AddElevatorAction.cpp" />
+    <ClCompile Include="ApplicationManager.cpp" />
+    <ClCompile Include="Card.cpp" />
+    <ClCompile Include="CardOne.cpp" />
+    <ClCompile Include="Cell.cpp" />
+    <ClCompile Include="CellPosition.cpp" />
     <ClCompile Include="CMUgraphicsLib\auxil.cpp" />
     <ClCompile Include="CMUgraphicsLib\CMUgraphics.cpp" />
     <ClCompile Include="CMUgraphicsLib\colors.cpp" />
@@ -184,31 +173,24 @@
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant1.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant2.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jutils.c" />
-    <ClCompile Include="Output_test.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="TestCode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-    </ClCompile>
+    <ClCompile Include="Elevator.cpp" />
+    <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="Grid.cpp" />
+    <ClCompile Include="Input.cpp" />
+    <ClCompile Include="Output.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="RollDiceAction.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Action.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\AddCardAction.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\AddElevatorAction.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\ApplicationManager.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Card.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\CardOne.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Cell.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\CellPosition.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\DEFS.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Elevator.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\GameObject.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Grid.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Input.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Output.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\Player.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\RollDiceAction.h" />
-    <ClInclude Include="..\Phase2_Code_2026 - Copy\GUIClasses\UI_Info.h" />
+    <ClInclude Include="Action.h" />
+    <ClInclude Include="AddCardAction.h" />
+    <ClInclude Include="AddElevatorAction.h" />
+    <ClInclude Include="ApplicationManager.h" />
+    <ClInclude Include="Card.h" />
+    <ClInclude Include="CardOne.h" />
+    <ClInclude Include="Cell.h" />
+    <ClInclude Include="CellPosition.h" />
     <ClInclude Include="CMUgraphicsLib\auxil.h" />
     <ClInclude Include="CMUgraphicsLib\CMUgraphics.h" />
     <ClInclude Include="CMUgraphicsLib\colors.h" />
@@ -229,6 +211,18 @@
     <ClInclude Include="CMUgraphicsLib\jpeg\jpegint.h" />
     <ClInclude Include="CMUgraphicsLib\jpeg\jpeglib.h" />
     <ClInclude Include="CMUgraphicsLib\jpeg\jversion.h" />
+    <ClInclude Include="DEFS.h" />
+    <ClInclude Include="Elevator.h" />
+    <ClInclude Include="GameObject.h" />
+    <ClInclude Include="Grid.h" />
+    <ClInclude Include="Input.h" />
+    <ClInclude Include="Output.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="RollDiceAction.h" />
+    <ClInclude Include="UI_Info.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram2.cd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

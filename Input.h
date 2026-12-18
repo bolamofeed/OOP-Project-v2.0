@@ -22,8 +22,6 @@ public:
 	
 	ActionType GetUserAction() const;
 	CellPosition GetCellClicked() const;
-	//new complete the function according to your cancel icon place
-	bool IsCancel(int x, int y) const;
 };
 
 #endif

@@ -22,31 +22,40 @@ Output::Output()
 	// Dark Cyberpunk Theme Palette
 	UI.MsgColor = GOLD;
 	UI.PlayerInfoColor = GOLD;
+	
 
 	UI.ToolBarColor = MINECRAFT;
 	UI.StatusBarColor = MINECRAFT;
+	
 
 	UI.GridLineColor = NAVY;
+	
 
 	UI.CellColor_NoCard = CORNFLOWERBLUE;
 	UI.CellColor_NoCard2 = BEIGE;
+	
 	UI.CellNumFont = 12;
 	UI.CellNumColor = SNOW;
+	
 
 	UI.CellColor_HasCard = MAROON;
+	
 	UI.CardNumFont = 24;
 	UI.CardNumColor = BLACK;
-
 	
+
+
 
 	UI.ElevatorXOffset = UI.CellWidth - 10;
 	UI.ElevatorYOffset = UI.CellHeight-5;
 
 	// 4 Netrunner Avatar Colors
 	UI.PlayerColors[0] = NAVY;
+	
 	UI.PlayerColors[1] = RED;
 	UI.PlayerColors[2] = BLUEVIOLET;
 	UI.PlayerColors[3] = ORANGE;
+
 
 	pWind = CreateWind(UI.width, UI.height, UI.wx, UI.wy); 
 	pWind->ChangeTitle("GridRunner Mainframe");
@@ -67,6 +76,7 @@ Input* Output::CreateInput() const
 }
 
 //TODO:DONE
+
 int Output::GetCellStartX(const CellPosition & cellPos) const
 {
 	int x=0;
@@ -76,6 +86,7 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 }
 
 //TODO:DONE
+
 int Output::GetCellStartY(const CellPosition & cellPos) const
 {
 	int x=0;
@@ -85,6 +96,7 @@ int Output::GetCellStartY(const CellPosition & cellPos) const
 }
 
 //TODO:DONE
+
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
 	if (cardNum >= 1 && cardNum <= 13) {
@@ -97,6 +109,7 @@ void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 		pWind->DrawImage("images\\card.jpg",GetCellStartX(cellPos), GetCellStartY(cellPos), UI.CellWidth, UI.CellHeight);
 		pWind->DrawInteger(x, y, cardNum);
 	}
+	
 }
 
 void Output::ClearToolBar() const
@@ -126,13 +139,14 @@ void Output::ClearGridArea() const
 }
 
 //TODO:DONE
+
 void Output::CreateDesignModeToolBar() const
 {
 	UI.InterfaceMode = MODE_DESIGN;
 	ClearToolBar();
 
 	string MenuItemImages[DESIGN_ITM_COUNT];
-	
+
 	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
 	MenuItemImages[ITM_ADD_ELEVATOR] = "images\\Menu_Elevator.jpg";
@@ -145,18 +159,20 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_Save.jpg";
 	MenuItemImages[ITM_OPEN_GRID] = "images\\Menu_Open.jpg";
 	
+
 	for(int i = 0; i < DESIGN_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
 }
 
 //TODO:DONE
+
 void Output::CreatePlayModeToolBar() const
 {
 	UI.InterfaceMode = MODE_PLAY;
 	ClearToolBar();
 
 	string MenuItemImages[PLAY_ITM_COUNT];
-	
+
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
 	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
@@ -177,11 +193,13 @@ void Output::PrintMessage(string msg) const
 }
 
 //TODO:DONE
+
 void Output::PrintPlayersInfo(string info)
 {
 	pWind->SetBrush(UI.PlayerInfoColor);
 	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->DrawString(11 * UI.MenuItemWidth, UI.wy, info);
+	
 }
 
 void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
@@ -197,11 +215,12 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 		else pWind->DrawImage("images\\mc1.jpg", cellStartX, cellStartY, UI.CellWidth, UI.CellHeight);
 	}
 		
+	
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
 
 	//pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
-
+	
 	pWind->SetPen(UI.CellNumColor);
 	pWind->SetFont(UI.CellNumFont, BOLD, BY_NAME, "Consolas");
 
@@ -217,8 +236,10 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	if (cardNum != -1)
 		DrawCardNumber(cellPos, cardNum);
 	
+
 }
 //TODO DrawPlayer as small circle: DONE
+
 void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playerColor) const
 {
 	pWind->SetPen(playerColor);
@@ -238,10 +259,11 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 		pWind->DrawCircle(GetCellStartX(cellPos) + 12 + 2 * r, GetCellStartY(cellPos) + 17+ 2*r, r, FILLED);
 	}
 
-	
+
 }
 
 //TODO DrawElevator using an image: DONE
+
 void Output::DrawElevator(const CellPosition & elevCell) const
 {
 	string Elevator="images\\Menu_elevator.jpg";
@@ -255,6 +277,7 @@ void Output::Delete_Cancel() {
 	pWind->SetBrush(UI.ToolBarColor);
 	pWind->DrawRectangle((DESIGN_ITM_COUNT) * UI.MenuItemWidth, 0, (DESIGN_ITM_COUNT + 1) * UI.MenuItemWidth, UI.ToolBarHeight);
 	
+
 }
 
 Output::~Output()

@@ -52,6 +52,8 @@ int Input::GetInteger(Output *pO) const
 ActionType Input::GetUserAction() const
 {	
 	//Complete the function
+	int x = -1, y = -1;
+	GetPointClicked(x, y);
 	// Design Mode UI Handling
 	if ( UI.InterfaceMode == MODE_DESIGN )	
 	{

@@ -10,6 +10,7 @@
 #include "ToDesignModeAction.h"
 #include "OpenGridAction.h"
 #include "InputDiceValue.h"
+#include"RollDiceAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -77,6 +78,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
     case INPUT_DICE_VALUE:
         pAct = new InputDiceValue(this);
+        break;
+    case ROLL_DICE:
+        pAct = new RollDiceAction(this);
         break;
     case SAVE_GRID:
         pAct = new SaveGridAction(this);

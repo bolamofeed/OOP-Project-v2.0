@@ -7,28 +7,40 @@ CellPosition::CellPosition ()
 	hCell = -1; 
 }
 
-//CellPosition::CellPosition(int v, int h) // old contsructor msh hnst5dmo
-//{ 
-//	vCell = -1; 
-//	hCell = -1; 
-//
-//	SetVCell(v);
-//	SetHCell(h);
-//}
+CellPosition::CellPosition(int v, int h) // old contsructor msh hnst5dmo
+{ 
+	vCell = -1; 
+	hCell = -1; 
 
-//new
-CellPosition::CellPosition(int x, int y)
+	SetVCell(v);
+	SetHCell(h);
+}
+CellPosition CellPosition::GetCellPositionFromXY(int x, int y)
 {
-
+	CellPosition pos;
 	if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
 	{
 		int v = (y - UI.ToolBarHeight) / UI.CellHeight;
 		int h = x / UI.CellWidth;
-
-		SetVCell(v);
-		SetHCell(h);
+		pos.SetVCell(v);
+		pos.SetHCell(h);
 	}
+	return pos;
 }
+
+//new
+//CellPosition::CellPosition(int x, int y)
+//{
+//
+//	if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
+//	{
+//		int v = (y - UI.ToolBarHeight) / UI.CellHeight;
+//		int h = x / UI.CellWidth;
+//
+//		SetVCell(v);
+//		SetHCell(h);
+//	}
+//}
 //new
 CellPosition::CellPosition(const CellPosition& other)
 {

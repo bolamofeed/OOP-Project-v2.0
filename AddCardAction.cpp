@@ -37,8 +37,7 @@ void AddCardAction::getValidCell(CellPosition& pos)
 	{
 		int x = -1; int y = -1;
 		pIn->GetPointClicked(x, y);
-		CellPosition p(x, y);
-		pos = p;
+		pos = CellPosition::GetCellPositionFromXY(x, y);
 		if (pIn->IsCancel(x, y))
 		{
 			CancelAction();

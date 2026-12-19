@@ -9,15 +9,15 @@ class CellPosition
 
 public:
 	CellPosition (); // Initializes cell to (-1, -1) [invalid/uninitialized]
-	//CellPosition (int v, int h); // Sets vCell and hCell if valid
+	CellPosition (int v, int h); // Sets vCell and hCell if valid
 	CellPosition (int cellNum);  // Sets vCell and hCell from cellNum (1 to 99)
 	//Mainframe Grid layout(9 vertical x 11 horizontal) :
 		// vCell=0: Nodes C89 .. C99
 		// vCell=8: Nodes C1  .. C11
-		
+	static CellPosition GetCellPositionFromXY(int x, int y); // For mouse pixels
 		
 	//new
-	CellPosition(int x, int y);
+	// CellPosition(int x, int y);
 	//
 	//new
 	CellPosition(const CellPosition& other);

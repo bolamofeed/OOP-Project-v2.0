@@ -2,6 +2,8 @@
 
 #include "Grid.h"
 #include "Player.h"
+#include <cstdlib>
+#include <ctime>
 
 #include <time.h> // used to in srand to generate random numbers with different seed
 
@@ -27,18 +29,22 @@ void RollDiceAction::Execute()
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 
 
-	Grid* pGrid = pManager->GetGrid();
-	if (pGrid->GetEndGame()) {
-		return;
-	}
-	else {
-		srand((int)time(NULL)); // time is for different seed each run
-		int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
-		Player*pPlayer=pGrid->GetCurrentPlayer();
-		pPlayer->Move(pGrid, diceNumber);
-		pGrid->AdvanceCurrentPlayer();
-	}
-}
+        Grid* pGrid = pManager->GetGrid();
+        if (pGrid->GetEndGame())
+            return;
+
+        static bool seeded = false;      
+        if (!seeded) {
+            srand((unsigned)time(NULL));
+            seeded = true;
+        }
+
+        int diceNumber = 1 + rand() % 6;
+        Player* pPlayer = pGrid->GetCurrentPlayer();
+        pPlayer->Move(pGrid, diceNumber);
+        pGrid->AdvanceCurrentPlayer();
+    }
+
 
 RollDiceAction::~RollDiceAction()
 {

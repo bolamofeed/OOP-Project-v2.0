@@ -6,7 +6,7 @@
 #include "Card.h"
 #include "Player.h"
 
-Cell::Cell(const CellPosition & pos) : position(pos)
+Cell::Cell(const CellPosition& pos) : position(pos)
 {
 	// Initializes data members (position & pGameObject)
 	pGameObject = NULL;
@@ -27,28 +27,28 @@ CellPosition Cell::GetCellPosition() const
 	return position;
 }
 
-bool Cell::SetGameObject(GameObject * pGObj)
+bool Cell::SetGameObject(GameObject* pGObj)
 {
-	if (pGameObject != NULL) // Cell already contains an object
-		return false;        // Do NOT add and return false
+	if (pGameObject != NULL && pGObj != NULL) // Only block if adding a new object onto an occupied cell
+		return false;                         // Do NOT add and return false
 
 	pGameObject = pGObj;
 	return true;
 }
 
-GameObject * Cell::GetGameObject() const
+GameObject* Cell::GetGameObject() const
 {
 	return pGameObject;
 }
 
-Elevator * Cell::HasElevator() const
+Elevator* Cell::HasElevator() const
 {
 	return dynamic_cast<Elevator*>(pGameObject);
 }
 
-Card * Cell::HasCard() const
+Card* Cell::HasCard() const
 {
-	return dynamic_cast<Card *>(pGameObject);
+	return dynamic_cast<Card*>(pGameObject);
 }
 
 

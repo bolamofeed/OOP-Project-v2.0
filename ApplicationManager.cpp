@@ -12,6 +12,7 @@
 #include "InputDiceValue.h"
 #include"RollDiceAction.h"
 #include "EditAction.h"
+#include "DeleteAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -89,7 +90,8 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     case EDIT_CARD:
         pAct = new EditAction(this);
         break;
-
+    case DELETE_GAME_OBJ:
+        pAct = new DeleteAction(this);
     case EXIT:
         break;
 

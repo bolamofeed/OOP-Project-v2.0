@@ -1,5 +1,5 @@
 #include "CardFive.h"
-CardFive::CardFive(const CellPosition & pos):Card(pos),stepCout(0){}
+CardFive::CardFive(const CellPosition & pos):Card(pos,5),stepCount(0){}
 CardFive::~CardFive(){}
 void CardFive::Draw(Output* pOut) const {
     pOut->DrawCell(position, 5);

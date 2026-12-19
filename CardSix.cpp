@@ -1,5 +1,5 @@
 #include "CardSix.h"
-CardSix::CardSix(const CellPosition & pos):Card(pos),stepCountBack(0){}
+CardSix::CardSix(const CellPosition & pos):Card(pos,6),stepCountBack(0){}
 CardSix::~CardSix(){}
 void CardSix::ReadCardParameters(Grid* pGrid) {
     Input* pIn = pGrid->GetInput();

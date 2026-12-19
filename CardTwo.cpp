@@ -1,5 +1,5 @@
 #include "CardTwo.h"
-CardTwo::CardTwo(const CellPosition& pos) : Card(pos), walletAmount(0)
+CardTwo::CardTwo(const CellPosition& pos) : Card(pos,2), walletAmount(0)
 {
 
 }

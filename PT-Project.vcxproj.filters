@@ -208,6 +208,8 @@
     <ClCompile Include="InputDiceValue.cpp">
       <Filter>Actions</Filter>
     </ClCompile>
+    <ClCompile Include="NewGameAction.cpp" />
+    <ClCompile Include="SaveGridAction.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -338,6 +340,10 @@
     </ClInclude>
     <ClInclude Include="ToDesignModeAction.h">
       <Filter>Actions</Filter>
+    <ClInclude Include="NewGameAction.h" />
+    <ClInclude Include="SaveGridAction.h" />
+    <ClInclude Include="CardThree.h">
+      <Filter>Cards</Filter>
     </ClInclude>
     <ClInclude Include="OpenGridAction.h">
       <Filter>Actions</Filter>

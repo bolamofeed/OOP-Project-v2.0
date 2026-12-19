@@ -32,6 +32,9 @@ public:
 	int GetTurnCount() const;		// A getter for the turnCount
 
 	///TODO: You can add setters and getters for data members here (if needed)
+	int GetStepCount() const;
+	int GetJustRolledDiceNum() const;
+	int GetPlayerNum() const;
 	void SetTurnCount(int turns);
 	// ====== Drawing Functions ======
 

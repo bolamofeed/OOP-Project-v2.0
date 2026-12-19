@@ -27,15 +27,15 @@ void CardTwo::ReadCardParameters(Grid* pGrid)
 
 void CardTwo::Apply(Grid* pGrid, Player* pPlayer)
 {
-    pGrid->PrintErrorMessage("You have reached Card 1. Click to continue ...");
+    pGrid->PrintErrorMessage("You have reached Card 2. Click to continue ...");
     int currentWallet = pPlayer->GetWallet();
     pPlayer->SetWallet(currentWallet + walletAmount);
-    pGrid->PrintErrorMessage("Card 1 executed: Added " + to_string(walletAmount) + " coins to your wallet.");
+    pGrid->PrintErrorMessage("Card 2 executed: Added " + to_string(walletAmount) + " coins to your wallet.");
 }
 
 void CardTwo::Save(ofstream& OutFile)
 {
-    OutFile << "1" << " " << position.GetCellNum() << " " << walletAmount << endl;
+    OutFile << "2" << " " << position.GetCellNum() << " " << walletAmount << endl;
 
 }
 void CardTwo::Load(ifstream& InFile)
@@ -43,5 +43,5 @@ void CardTwo::Load(ifstream& InFile)
     InFile >> walletAmount;
 }
 void CardTwo::Draw(Output* pOut) const {
-    pOut->DrawCell(position, 1);
+    pOut->DrawCell(position, 2);
 }

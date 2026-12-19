@@ -14,7 +14,12 @@ AddElevatorAction::AddElevatorAction(ApplicationManager *pApp) : Action(pApp)
 AddElevatorAction::~AddElevatorAction()
 {
 }
-
+void AddElevatorAction::CancelAction()
+{
+    Grid* pGrid = pManager->GetGrid();
+    pGrid->PrintErrorMessage("Add Elevator action cancelled. Click to continue...");
+    pGrid->GetOutput()->ClearStatusBar();
+}
 //TODO Complete the function, it gets a valid cell for the source or the target elevator :DONE
 void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
 {
@@ -30,6 +35,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         pIn->GetPointClicked(x,y);
         if (pIn->IsCancel(x,y))
         {
+            pos = CellPosition();
             CancelAction();
             return;
         }
@@ -153,5 +159,5 @@ void AddElevatorAction::Execute()
     }
     //4.Form the elevator group
     pSourceElevator->formElevatorsGroup();
-  
+    delete[] pTargetElevators;
 }

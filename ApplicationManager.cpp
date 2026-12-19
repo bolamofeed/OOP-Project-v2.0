@@ -4,7 +4,12 @@
 // Actions Includes
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
+#include "NewGameAction.h"
+#include"SaveGridAction.h"
 
+#include "ToDesignModeAction.h"
+#include "OpenGridAction.h"
+#include "InputDiceValue.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -59,10 +64,22 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     case TO_PLAY_MODE:
         pOut->CreatePlayModeToolBar();
         pGrid->SetClipboard(NULL);
+        pAct = new NewGameAction(this);
         break;
-
+    case NEW_GAME:
+        pAct = new NewGameAction(this);
+        break;
     case TO_DESIGN_MODE:
-        pOut->CreateDesignModeToolBar();
+        pAct = new ToDesignModeAction(this);
+        break;
+    case OPEN_GRID:
+        pAct = new OpenGridAction(this);
+        break;
+    case INPUT_DICE_VALUE:
+        pAct = new InputDiceValue(this);
+        break;
+    case SAVE_GRID:
+        pAct = new SaveGridAction(this);
         break;
 
     case EXIT:

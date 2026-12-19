@@ -35,6 +35,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         pIn->GetPointClicked(x,y);
         if (pIn->IsCancel(x,y))
         {
+            pos = CellPosition();
             CancelAction();
             return;
         }
@@ -158,5 +159,5 @@ void AddElevatorAction::Execute()
     }
     //4.Form the elevator group
     pSourceElevator->formElevatorsGroup();
-  
+    delete[] pTargetElevators;
 }

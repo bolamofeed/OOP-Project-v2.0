@@ -4,6 +4,7 @@
 // Actions Includes
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
+#include "NewGameAction.h"
 
 
 ApplicationManager::ApplicationManager()
@@ -59,8 +60,11 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     case TO_PLAY_MODE:
         pOut->CreatePlayModeToolBar();
         pGrid->SetClipboard(NULL);
+        pAct = new NewGameAction(this);
         break;
-
+    case NEW_GAME:
+        pAct = new NewGameAction(this);
+        break;
     case TO_DESIGN_MODE:
         pOut->CreateDesignModeToolBar();
         break;

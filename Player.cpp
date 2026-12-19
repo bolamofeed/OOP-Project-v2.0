@@ -27,7 +27,9 @@ void Player::SetWallet(int wallet)
 	this->wallet = wallet;
 	// Make any needed validations
 }
-
+void Player::SetTurnCount(int turns) {
+	turnCount = turns;
+}
 int Player::GetWallet() const
 {
 	return wallet;

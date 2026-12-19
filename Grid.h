@@ -29,7 +29,7 @@ class Grid
 
 public:
     Grid(Input * pIn, Output * pOut);
-
+    GameObject* GetGameObject(const CellPosition& position);
     // Adding/Removing GameObjects
     Cell* AddObjectToCell(GameObject * pNewObject);
     void RemoveObjectFromCell(const CellPosition & pos);

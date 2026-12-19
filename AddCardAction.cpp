@@ -67,7 +67,7 @@ void AddCardAction::getValidCell(CellPosition& pos)
 }
 void AddCardAction::ReadActionParameters()
 {
-	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
+	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below: DOne
 
 
 	// == Here are some guideline steps (numbered below) to implement this function ==
@@ -108,12 +108,16 @@ void AddCardAction::Execute()
 {
 
 	
-	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
+	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below: Done
 
 
 	// == Here are some guideline steps (numbered below) to implement this function ==
 
 	// 1- The first line of any Action Execution is to read its parameter first
+	ReadActionParameters();
+	if (!cardPosition.IsValidCell()) {
+		return;
+	}
 	
 	// 2- Switch case on cardNumber data member and create the appropriate card object type
 	Card * pCard = NULL; // will point to the card object type
@@ -122,6 +126,22 @@ void AddCardAction::Execute()
 	case 1:
 		pCard = new CardOne(cardPosition);
 		break;
+	case 2:
+		pCard = new CardTwo(cardPosition);
+		break;
+	case 3:
+		pCard = new CardThree(cardPosition);
+		break;
+	case 4:
+		pCard = new CardFour(cardPosition);
+		break;
+	case 5:
+		pCard = new CardFive(cardPosition);
+		break;
+	case 6:
+		pCard = new CardSix(cardPosition);
+		break;
+
 
 		// A- Add the remaining cases
 
@@ -131,10 +151,11 @@ void AddCardAction::Execute()
 	if (pCard)
 	{
 		// A- We get a pointer to the Grid from the ApplicationManager
-
+		Grid* pGrid = pManager->GetGrid();
 		// B- Make the "pCard" reads its card parameters: ReadCardParameters(), It is virtual and depends on the card type
-
+		pCard->ReadCardParameters(pGrid);
 		// C- Add the card object to the GameObject of its Cell:
+		pGrid->AddObjectToCell(pCard);
 
 		
 	}

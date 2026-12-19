@@ -3,7 +3,7 @@
 class CardSix :
     public Card
 {
-    int stepCountBack; // Amount of coins to decrease
+    int stepCountBack; // Amount of steps to decrease
 
 public:
     CardSix(const CellPosition& pos);

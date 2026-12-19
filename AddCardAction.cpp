@@ -3,6 +3,11 @@
 #include "Input.h"
 #include "Output.h"
 #include "CardOne.h"
+#include "CardTwo.h"
+#include "CardThree.h"
+#include "CardFour.h"
+#include "CardFive.h"
+#include "CardSix.h"
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
@@ -11,6 +16,11 @@ AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 
 AddCardAction::~AddCardAction()
 {
+}
+void AddCardAction::CancelAction() {
+	Grid* pGrid = pManager->GetGrid();
+	pGrid->PrintErrorMessage("Add Card action is cancelled. Click to continue...");
+	pGrid->GetOutput()->ClearStatusBar();
 }
 //Complete the function with all Card validation : DONE
 void AddCardAction::getValidCell(CellPosition& pos)
@@ -31,8 +41,8 @@ void AddCardAction::getValidCell(CellPosition& pos)
 		pos = p;
 		if (pIn->IsCancel(x, y))
 		{
-			
 			CancelAction();
+			pos = CellPosition();
 			return;
 		}
 		
@@ -163,3 +173,4 @@ void AddCardAction::Execute()
 	// Here, the card is created and added to the GameObject of its Cell, so we finished executing the AddCardAction
 
 }
+

@@ -327,6 +327,12 @@
     <ClInclude Include="CardTwo.h">
       <Filter>Cards</Filter>
     </ClInclude>
+    <ClInclude Include="CardThree.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardTwo.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram2.cd" />

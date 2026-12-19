@@ -22,8 +22,6 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
     Grid* pGrid = pManager->GetGrid();
     Output* pOut = pGrid->GetOutput();
     Input* pIn = pGrid->GetInput();
-
-    
     bool valid = false;
     while (!valid)
     {
@@ -49,8 +47,10 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         if (isTargetCellElevator)
         {
             // Target Validation: Cannot target itself
-            pGrid->PrintErrorMessage("Error: Elevator cannot be placed on another Elevator! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
-            continue;
+            if (startPos.GetCellNum() == pos.GetCellNum()) {
+                pGrid->PrintErrorMessage("Error: Elevator cannot target its own source cell! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+                continue;
+            }
             
         }
         // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
@@ -64,7 +64,10 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
        //*************M3MALTHA4 34AN 1 W 99 MWGODEN F EL RANGE AWEL ROW W A5ER ROW************
 
         //Check if it contains another GameObject
-        if()
+        if (pGrid->HasCard(pos) || pGrid->HasElevator(pos)) {
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed on another Game Object! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+        }
         valid = true;
     }
 }

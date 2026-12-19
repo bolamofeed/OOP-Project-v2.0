@@ -15,15 +15,13 @@ AddElevatorAction::~AddElevatorAction()
 {
 }
 
-//TODO Complete the function, it gets a valid cell for the source or the target elevator 
+//TODO Complete the function, it gets a valid cell for the source or the target elevator :DONE
 void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
 {
     // Get pointers to Input / Output interfaces from Grid
     Grid* pGrid = pManager->GetGrid();
     Output* pOut = pGrid->GetOutput();
     Input* pIn = pGrid->GetInput();
-
-    
     bool valid = false;
     while (!valid)
     {
@@ -49,43 +47,62 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         if (isTargetCellElevator)
         {
             // Target Validation: Cannot target itself
+            if (startPos.GetCellNum() == pos.GetCellNum()) {
+                pGrid->PrintErrorMessage("Error: Elevator cannot target its own source cell! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+                continue;
+            }
             
         }
         // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
-       
+        if (pos.GetCellNum() <= 11 || pos.GetCellNum() >= 89) {
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed at first or last row! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+       }
 
         // Validate Cell Restriction Rule: : Cell cannot be Start Cell (1) or End Cell (99)
-       
+       //*************M3MALTHA4 34AN 1 W 99 MWGODEN F EL RANGE AWEL ROW W A5ER ROW************
 
         //Check if it contains another GameObject
-       
+        if (pGrid->HasCard(pos) || pGrid->HasElevator(pos)) {
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed on another Game Object! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+        }
         valid = true;
     }
 }
-//TODO complete the function
+
+
+
+
+//TODO complete the function :DONE
 void AddElevatorAction::ReadActionParameters()
 
 {    // Get pointers to Input / Output interfaces from Grid
     Grid* pGrid = pManager->GetGrid();
     Output* pOut = pGrid->GetOutput();
     Input* pIn = pGrid->GetInput();
-    
     // 1. Read a correct source cell position
     pOut->PrintMessage("New Elevator: Click on its Source Cell...");
     CellPosition pos;
     getValidCell(pos,false);
+    
+    if (!pos.IsValidCell()) {
+        return;
+    }
     startPos = pos;
-
     // 2. Read a correct number of connected exit target elevators (1 to 4)
     pOut->PrintMessage("Enter number of connected target exit elevators (1 to 4):");
     int numTargets = 0;
     bool valid = false;
     while (!valid)
     {
-
-        
-
+       
+        numTargets= pIn->GetInteger(pOut);
+        if (numTargets < 1 || numTargets>4) {
+            pGrid->PrintErrorMessage("Error: Target Elevators must be from 1 to 4! Type another number Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+        }
         actualNumberOftargetPositions = numTargets;
         valid = true;
     }
@@ -96,6 +113,10 @@ void AddElevatorAction::ReadActionParameters()
         pOut->PrintMessage("Click on Target Exit Elevator #" + to_string(i + 1) + "...");
         CellPosition targetPos;
         getValidCell(targetPos,true);
+        if (!targetPos.IsValidCell()) {
+            actualNumberOftargetPositions = 0;
+            return;
+        }
         targetPositions[i]=targetPos;
     }
 
@@ -108,7 +129,9 @@ void AddElevatorAction::Execute()
 {
     // 1. Read parameters first
     ReadActionParameters();
-
+    if (actualNumberOftargetPositions == 0) {
+        return;
+    }
 
     // 2. Create Source Elevator object and Target Elevator objects with parameters read
     Elevator* pSourceElevator = new Elevator(startPos);

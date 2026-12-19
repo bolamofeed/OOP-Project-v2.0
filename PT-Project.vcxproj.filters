@@ -312,10 +312,10 @@
     <ClInclude Include="CellPosition.h">
       <Filter>GUIClasses</Filter>
     </ClInclude>
-    <ClInclude Include="CardFour.h">
+    <ClInclude Include="CardFive.h">
       <Filter>Cards</Filter>
     </ClInclude>
-    <ClInclude Include="CardFive.h">
+    <ClInclude Include="CardFour.h">
       <Filter>Cards</Filter>
     </ClInclude>
     <ClInclude Include="CardSix.h">

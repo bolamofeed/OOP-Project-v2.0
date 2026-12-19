@@ -86,7 +86,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
             }
         }
     }
-    pGrid->UpdatePlayerCell(pPlayer, exitPos);
+    pGrid->UpdatePlayerCell(pPlayer, exitPos); //law hatetla3 fo2 ba2a
 }
 
 int Elevator::getActualNumofConnectedElevators() const
@@ -99,4 +99,18 @@ const Cell** Elevator::getTargetElevatorsCells() const
     return targetElevatorsCells;
 }
 
-//TODO: Complete all other class functions
+//TODO:DONE Complete all other class functions
+void Elevator::Save(ofstream& OutFile) {
+    OutFile << position.GetCellNum() << " " << actualNumofConnectedElevators;
+
+    for (int i = 0; i < actualNumofConnectedElevators; i++) {
+        if (targetElevatorsCells[i] != NULL) {
+            OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
+        }
+    }
+    OutFile << endl;
+}
+
+void Elevator::Load(ifstream& InFile) {
+    InFile >> actualNumofConnectedElevators;
+}

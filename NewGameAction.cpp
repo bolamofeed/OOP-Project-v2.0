@@ -4,6 +4,7 @@
 #include"Grid.h"
 #include"Player.h"
 #include"Output.h"
+#include <fstream>
 NewGameAction::NewGameAction(ApplicationManager* pApp):Action(pApp) {
 
 }

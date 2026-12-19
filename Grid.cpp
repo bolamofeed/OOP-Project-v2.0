@@ -5,6 +5,7 @@
 #include "Card.h"
 #include "Player.h"
 
+
 Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(0), Clipboard(NULL), endGame(false)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)

@@ -14,7 +14,12 @@ AddElevatorAction::AddElevatorAction(ApplicationManager *pApp) : Action(pApp)
 AddElevatorAction::~AddElevatorAction()
 {
 }
-
+void AddElevatorAction::CancelAction()
+{
+    Grid* pGrid = pManager->GetGrid();
+    pGrid->PrintErrorMessage("Add Elevator action cancelled. Click to continue...");
+    pGrid->GetOutput()->ClearStatusBar();
+}
 //TODO Complete the function, it gets a valid cell for the source or the target elevator :DONE
 void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
 {

@@ -12,9 +12,9 @@ void CardFour::ReadCardParameters(Grid* pGrid) {}
 
 void CardFour::Apply(Grid* pGrid, Player* pPlayer)
 {
-    pGrid->PrintErrorMessage("You have reached Card 4. Click to continue ...");
+    //pGrid->PrintErrorMessage("You have reached Card 4. Click to continue ...");
     int turnCount = pPlayer->GetTurnCount();
-    pPlayer->SetTurnCount(turnCount+1);
+    pPlayer->SetTurnCount(turnCount + 1);
     pGrid->PrintErrorMessage("Card 4 executed: Added 1 Turn to your Turns.");
 }
 

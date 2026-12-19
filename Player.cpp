@@ -138,3 +138,12 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += to_string(wallet) + ", ";
 	playersInfo += to_string(turnCount) + ")";
 }
+int Player::GetStepCount()const {
+	return stepCount;
+}
+int Player::GetJustRolledDiceNum()const {
+	return justRolledDiceNum;
+}
+int Player::GetPlayerNum()const {
+	return playerNum;
+}

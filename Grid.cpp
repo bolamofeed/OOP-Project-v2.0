@@ -205,7 +205,12 @@ void Grid::PrintErrorMessage(string msg)
     pIn->GetPointClicked(x, y);
     pOut->ClearStatusBar();
 }
-
+GameObject* Grid::GetGameObject(const CellPosition& position)
+{
+    if (!position.IsValidCell())
+        return nullptr;
+    return CellList[position.VCell()][position.HCell()]->GetGameObject();
+}
 Grid::~Grid()
 {
     

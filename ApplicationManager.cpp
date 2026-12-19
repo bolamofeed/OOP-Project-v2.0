@@ -11,6 +11,7 @@
 #include "OpenGridAction.h"
 #include "InputDiceValue.h"
 #include"RollDiceAction.h"
+#include "EditAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -84,6 +85,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
     case SAVE_GRID:
         pAct = new SaveGridAction(this);
+        break;
+    case EDIT_CARD:
+        pAct = new EditAction(this);
         break;
 
     case EXIT:

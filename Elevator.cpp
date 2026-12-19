@@ -12,6 +12,7 @@ Elevator::Elevator(const CellPosition& elevatorPos)
 
 Elevator::~Elevator()
 {
+    delete[]targetElevatorsCells;
 }
 
 void Elevator::Draw(Output* pOut) const
@@ -19,14 +20,26 @@ void Elevator::Draw(Output* pOut) const
     pOut->DrawElevator(gameObjectCell->GetCellPosition());
 }
 
-//TODO for Each elevator in the target elevators add the other Connected Elevators to the target elevator cells
+//TODO:DONE for Each elevator in the target elevators add the other Connected Elevators to the target elevator cells
 void Elevator::formElevatorsGroup()
 {
-    int j = 0;
-    
-        
-    
+    for (int i = 0; i < actualNumofConnectedElevators; i++) {
+        Cell* pTargetCell = targetElevatorsCells[i];
+        if (pTargetCell) {
+            Elevator* pTargetElevator = dynamic_cast<Elevator*>(pTargetCell->GetGameObject());
 
+            if (pTargetElevator) {
+                pTargetElevator->AddTargetElevatorCell(gameObjectCell);
+
+                for (int j = 0; j < actualNumofConnectedElevators; j++) {
+                    if (j != i)
+                    {
+                        pTargetElevator->AddTargetElevatorCell(targetElevatorsCells[j]);
+                    }
+                }
+            }
+        }
+    }
 }
 
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)

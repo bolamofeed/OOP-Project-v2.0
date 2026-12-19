@@ -196,9 +196,16 @@ void Output::PrintMessage(string msg) const
 
 void Output::PrintPlayersInfo(string info)
 {
-	pWind->SetBrush(UI.PlayerInfoColor);
+	int infoX = 11 * UI.MenuItemWidth;
+
+	
+	pWind->SetPen(UI.ToolBarColor, 1);
+	pWind->SetBrush(UI.ToolBarColor);
+	pWind->DrawRectangle(infoX, 0, UI.width, UI.ToolBarHeight);
+
 	pWind->SetPen(UI.PlayerInfoColor);
-	pWind->DrawString(11 * UI.MenuItemWidth, UI.wy, info);
+	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
+	pWind->DrawString(infoX, 15, info);
 	
 }
 

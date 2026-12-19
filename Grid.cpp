@@ -187,6 +187,10 @@ void Grid::UpdateInterface() const
     }
     else
     {
+        for (int i = 0; i < MaxPlayerCount; i++)      
+        {                                             
+            PlayerList[i]->Draw(pOut);                
+        }
         string playersInfo = "";
         for (int i = 0; i < MaxPlayerCount; i++)
         {

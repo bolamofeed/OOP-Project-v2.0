@@ -29,7 +29,6 @@ class Grid
 
 public:
     Grid(Input * pIn, Output * pOut);
-    ~Grid();
 
     // Adding/Removing GameObjects
     Cell* AddObjectToCell(GameObject * pNewObject);
@@ -46,11 +45,14 @@ public:
     void SetEndGame(bool endGame);
     bool GetEndGame() const;
 
-    ///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
+    ///TODO:DONE add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
+    Player* GetPlayerFromIndex(int playerNum) const;
+    void ResetCurrentPlayer();
 
     void AdvanceCurrentPlayer();
     Player* GetCurrentPlayer() const;
 
+    void ClearGrid();
 
     // Search Operations
     Elevator* HasElevator(const CellPosition& pos) const;	// Checks if CellPosition has an Elevator. Returns pointer if Elevator, or NULL if not

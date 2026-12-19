@@ -199,6 +199,8 @@
     <ClCompile Include="CardTwo.cpp">
       <Filter>Cards</Filter>
     </ClCompile>
+    <ClCompile Include="NewGameAction.cpp" />
+    <ClCompile Include="SaveGridAction.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -327,6 +329,8 @@
     <ClInclude Include="CardTwo.h">
       <Filter>Cards</Filter>
     </ClInclude>
+    <ClInclude Include="NewGameAction.h" />
+    <ClInclude Include="SaveGridAction.h" />
     <ClInclude Include="CardThree.h">
       <Filter>Cards</Filter>
     </ClInclude>

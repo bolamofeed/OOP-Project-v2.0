@@ -1,5 +1,5 @@
 #include "CardThree.h"
-CardThree::CardThree(const CellPosition& pos) : Card(pos), turnCount(0)
+CardThree::CardThree(const CellPosition& pos) : Card(pos,3), turnCount(0)
 {
 
 }

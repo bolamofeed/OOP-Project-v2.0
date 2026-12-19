@@ -6,11 +6,12 @@
 // Base Abstract Class for all Program Cards (Card 1 to Card 13)
 class Card : public GameObject
 {
-
+protected:
+    int cardnum;
 
 public:
-    Card(const CellPosition & pos);
+    Card(const CellPosition & pos,int num);
     virtual ~Card();
     virtual void ReadCardParameters(Grid * pGrid);
-    void Draw(Output* pOut) const;
+   virtual void Draw(Output* pOut) const;
 };

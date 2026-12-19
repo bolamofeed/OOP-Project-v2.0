@@ -43,3 +43,6 @@ void CardOne::Load(ifstream & InFile)
 {
     InFile >> walletAmount;
 }
+void CardOne:: Draw(Output* pOut) const {
+    pOut->DrawCell(position, 1);
+}

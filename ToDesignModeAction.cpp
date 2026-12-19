@@ -22,3 +22,6 @@ void ToDesignModeAction::Execute() {
 	}
 	pGrid->UpdateInterface();
 }
+ToDesignModeAction::~ToDesignModeAction()
+{
+}

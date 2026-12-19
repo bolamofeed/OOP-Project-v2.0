@@ -5,6 +5,7 @@
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
 
+#include "ToDesignModeAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -62,7 +63,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
 
     case TO_DESIGN_MODE:
-        pOut->CreateDesignModeToolBar();
+        pAct = new ToDesignModeAction(this);
         break;
 
     case EXIT:

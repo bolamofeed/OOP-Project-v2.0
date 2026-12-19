@@ -30,6 +30,10 @@ void OpenGridAction::ReadActionParameters()
 void OpenGridAction::Execute()
 {
 	ReadActionParameters();
+
+	if (fileName.empty())
+		return;
+
 	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 
@@ -44,22 +48,34 @@ void OpenGridAction::Execute()
 
 	//ba5od3dad el elevators
 	int NumberOfElevators = 0;
-	InFile >> NumberOfElevators;
+	if (!(InFile >> NumberOfElevators) || NumberOfElevators < 0)
+	{
+		InFile.close();
+		pGrid->PrintErrorMessage("Error: Invalid file format! Click to continue...");
+		return;
+	}
+
 	//ba3mel array 34an a7ot fiha kol el cells w edit fiha
 	Cell* elevatorCells[100] = { nullptr };
 
 	for (int i = 0; i < NumberOfElevators; i++)
 	{
 		int SourceCellNum = 0, TargetElevatorsNum = 0;
-		InFile >> SourceCellNum >> TargetElevatorsNum;
+		if (!(InFile >> SourceCellNum >> TargetElevatorsNum))
+			break;
+
+		if (SourceCellNum < 1 || SourceCellNum > 99)
+			continue;
 
 		//b7ot el source elevator
 		if (elevatorCells[SourceCellNum] == nullptr)
 		{
 			Elevator* pSourceElevator = new Elevator(CellPosition(SourceCellNum));
 			elevatorCells[SourceCellNum] = pGrid->AddObjectToCell(pSourceElevator);
-			pOut->DrawElevator(CellPosition(SourceCellNum));
 		}
+
+		if (elevatorCells[SourceCellNum] == nullptr)
+			continue;
 
 		Elevator* pSourceElev = dynamic_cast<Elevator*>(elevatorCells[SourceCellNum]->GetGameObject());
 
@@ -67,28 +83,34 @@ void OpenGridAction::Execute()
 		for (int j = 0; j < TargetElevatorsNum; j++)
 		{
 			int TargetCellNum = 0;
-			InFile >> TargetCellNum;
+			if (!(InFile >> TargetCellNum))
+				break;
+
+			if (TargetCellNum < 1 || TargetCellNum > 99)
+				continue;
 
 			if (elevatorCells[TargetCellNum] == nullptr)
 			{
 				Elevator* pTargetElevator = new Elevator(CellPosition(TargetCellNum));
 				elevatorCells[TargetCellNum] = pGrid->AddObjectToCell(pTargetElevator);
-				pOut->DrawElevator(CellPosition(TargetCellNum));
 			}
 
-			if (pSourceElev != nullptr)
+			if (pSourceElev != nullptr && elevatorCells[TargetCellNum] != nullptr)
 			{
 				pSourceElev->AddTargetElevatorCell(elevatorCells[TargetCellNum]);
 			}
 		}
 	}
+
 	int NumberOfCards = 0;
-	InFile >> NumberOfCards;
+	if (!(InFile >> NumberOfCards) || NumberOfCards < 0)
+		NumberOfCards = 0;
 
 	for (int i = 0; i < NumberOfCards; i++)
 	{
 		int cardNum = 0, cellNum = 0;
-		InFile >> cardNum >> cellNum;
+		if (!(InFile >> cardNum >> cellNum))
+			break;
 
 		CellPosition pos(cellNum);
 		Card* pCard = nullptr;

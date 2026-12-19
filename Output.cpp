@@ -219,7 +219,7 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
 
-	pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
+	//pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
 	
 	pWind->SetPen(UI.CellNumColor);
 	pWind->SetFont(UI.CellNumFont, BOLD, BY_NAME, "Consolas");

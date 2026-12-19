@@ -2,6 +2,7 @@
 
 #include "GameObject.h"
 
+
 Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerNum(playerNum)
 {
 	this->pCell = pCell;
@@ -24,8 +25,15 @@ Cell* Player::GetCell() const
 
 void Player::SetWallet(int wallet)
 {
-	this->wallet = wallet;
+	
+	if (wallet >= 0) {
+		this->wallet = wallet;
+	}
+	else {
+		this->wallet = 0;
+	}
 	// Make any needed validations
+
 }
 void Player::SetTurnCount(int turns) {
 	turnCount = turns;

@@ -66,6 +66,19 @@ Player* Grid::GetCurrentPlayer() const
     return PlayerList[currPlayerNumber];
 }
 
+Elevator* Grid::HasElevator(const CellPosition& pos) const {
+    if (!pos.IsValidCell())
+        return NULL;
+    return CellList[pos.VCell()][pos.HCell()]->HasElevator();
+}
+
+Card* Grid::HasCard(const CellPosition& pos) const {
+    if (!pos.IsValidCell())
+        return NULL;
+
+    return CellList[pos.VCell()][pos.HCell()]->HasCard();
+}
+
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)

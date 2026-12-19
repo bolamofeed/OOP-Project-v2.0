@@ -75,6 +75,15 @@ Player* Grid::GetCurrentPlayer() const
     return PlayerList[currPlayerNumber];
 }
 
+Player* Grid::GetPlayerFromIndex(int playerNum) const{
+    if (playerNum >= 0 && playerNum < MaxPlayerCount)
+        return PlayerList[playerNum];
+    return NULL;
+}
+void Grid::ResetCurrentPlayer() {
+    currPlayerNumber = 0; // ma3mola lel NewGameAction btreset el game turn counter l player 0
+}
+
 Elevator* Grid::HasElevator(const CellPosition& pos) const {
     if (!pos.IsValidCell())
         return NULL;

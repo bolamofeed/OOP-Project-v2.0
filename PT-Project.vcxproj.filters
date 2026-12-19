@@ -198,6 +198,13 @@
     </ClCompile>
     <ClCompile Include="CardTwo.cpp">
       <Filter>Cards</Filter>
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardThree.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardTwo.cpp">
+      <Filter>Cards</Filter>
     </ClCompile>
     <ClCompile Include="ToDesignModeAction.cpp">
       <Filter>Actions</Filter>
@@ -329,6 +336,7 @@
     <ClInclude Include="CardFour.h">
       <Filter>Cards</Filter>
     </ClInclude>
+    <ClInclude Include="CardFive.h">
     <ClInclude Include="CardSix.h">
       <Filter>Cards</Filter>
     </ClInclude>
@@ -345,6 +353,11 @@
     <ClInclude Include="CardThree.h">
       <Filter>Cards</Filter>
     </ClInclude>
+    <ClInclude Include="CardThree.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardTwo.h">
+      <Filter>Cards</Filter>
     <ClInclude Include="OpenGridAction.h">
       <Filter>Actions</Filter>
     </ClInclude>

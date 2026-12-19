@@ -5,6 +5,7 @@
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
 #include "NewGameAction.h"
+#include"SaveGridAction.h"
 
 
 ApplicationManager::ApplicationManager()
@@ -67,6 +68,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
     case TO_DESIGN_MODE:
         pOut->CreateDesignModeToolBar();
+        break;
+    case SAVE_GRID:
+        pAct = new SaveGridAction(this);
         break;
 
     case EXIT:

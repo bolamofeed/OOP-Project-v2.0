@@ -15,7 +15,7 @@ AddElevatorAction::~AddElevatorAction()
 {
 }
 
-//TODO Complete the function, it gets a valid cell for the source or the target elevator 
+//TODO Complete the function, it gets a valid cell for the source or the target elevator :DONE
 void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
 {
     // Get pointers to Input / Output interfaces from Grid
@@ -71,6 +71,10 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         valid = true;
     }
 }
+
+
+
+
 //TODO complete the function
 void AddElevatorAction::ReadActionParameters()
 
@@ -78,22 +82,27 @@ void AddElevatorAction::ReadActionParameters()
     Grid* pGrid = pManager->GetGrid();
     Output* pOut = pGrid->GetOutput();
     Input* pIn = pGrid->GetInput();
-    
     // 1. Read a correct source cell position
     pOut->PrintMessage("New Elevator: Click on its Source Cell...");
     CellPosition pos;
     getValidCell(pos,false);
+    
+    if (!pos.IsValidCell()) {
+        return;
+    }
     startPos = pos;
-
     // 2. Read a correct number of connected exit target elevators (1 to 4)
     pOut->PrintMessage("Enter number of connected target exit elevators (1 to 4):");
     int numTargets = 0;
     bool valid = false;
     while (!valid)
     {
-
-        
-
+       
+        numTargets= pIn->GetInteger(pOut);
+        if (numTargets < 1 || numTargets>4) {
+            pGrid->PrintErrorMessage("Error: Target Elevators must be from 1 to 4! Type another number Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+        }
         actualNumberOftargetPositions = numTargets;
         valid = true;
     }
@@ -104,6 +113,9 @@ void AddElevatorAction::ReadActionParameters()
         pOut->PrintMessage("Click on Target Exit Elevator #" + to_string(i + 1) + "...");
         CellPosition targetPos;
         getValidCell(targetPos,true);
+        if (!targetPos.IsValidCell()) {
+            return;
+        }
         targetPositions[i]=targetPos;
     }
 

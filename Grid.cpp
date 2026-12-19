@@ -24,11 +24,20 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
 
 Cell* Grid::AddObjectToCell(GameObject * pNewObject)
 {
-  
+    if (pNewObject == NULL)
+        return NULL; //byetcheck law el object fi cell
+
     CellPosition pos = pNewObject->GetPosition();
-    CellList[pos.VCell()][pos.HCell()]->SetGameObject(pNewObject);
-    pNewObject->SetCell(CellList[pos.VCell()][pos.HCell()]);
-    return CellList[pos.VCell()][pos.HCell()];
+    if (!pos.IsValidCell())
+        return NULL; //byetcheck law el cell di valid
+
+    Cell* pCell = CellList[pos.VCell()][pos.HCell()];
+    if (pCell->GetGameObject() != NULL)
+        return NULL; //byetcheck law el cell occupied
+
+    pCell->SetGameObject(pNewObject);
+    pNewObject->SetCell(pCell); //law kol el conditions et7a2a2et hay add el object da fel cell
+    return pCell;
 }
 
 void Grid::RemoveObjectFromCell(const CellPosition & pos)

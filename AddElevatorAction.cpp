@@ -49,17 +49,22 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         if (isTargetCellElevator)
         {
             // Target Validation: Cannot target itself
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed on another Elevator! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
             
         }
         // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
-       
+        if (pos.GetCellNum() <= 11 || pos.GetCellNum() >= 89) {
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed at first or last row! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+       }
 
         // Validate Cell Restriction Rule: : Cell cannot be Start Cell (1) or End Cell (99)
-       
+       //*************M3MALTHA4 34AN 1 W 99 MWGODEN F EL RANGE AWEL ROW W A5ER ROW************
 
         //Check if it contains another GameObject
-       
+        if()
         valid = true;
     }
 }

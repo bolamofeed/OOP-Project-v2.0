@@ -84,6 +84,18 @@ void Grid::ResetCurrentPlayer() {
     currPlayerNumber = 0; // ma3mola lel NewGameAction btreset el game turn counter l player 0
 }
 
+void Grid::ClearGrid() {
+    for (int i = NumVerticalCells - 1; i >= 0; i--) {
+        for (int j = 0; j < NumHorizontalCells; j++) {
+            GameObject* pObj = CellList[i][j]->GetGameObject();
+            if (pObj != NULL) {
+                delete pObj;
+                CellList[i][j]->SetGameObject(NULL);
+            }
+        }
+    }
+}
+
 Elevator* Grid::HasElevator(const CellPosition& pos) const {
     if (!pos.IsValidCell())
         return NULL;
@@ -106,19 +118,23 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
             switch (ObT)
             {
             case ELEVATOR:
+            {
                 Elevator* pObj = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
                 if (pObj)
                 {
                     pObj->Save(OutFile);
                 }
                 break;
+            }
             case CARD:
+            {
                 Card* pObj = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
                 if (pObj)
                 {
                     pObj->Save(OutFile);
                 }
                 break;
+            }
             default:
                 break;
             }
@@ -190,6 +206,9 @@ void Grid::PrintErrorMessage(string msg)
 
 Grid::~Grid()
 {
+    
+    ClearGrid();
+
     for (int i = NumVerticalCells - 1; i >= 0; i--)
     {
         for (int j = 0; j < NumHorizontalCells; j++)

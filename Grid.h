@@ -52,6 +52,7 @@ public:
     void AdvanceCurrentPlayer();
     Player* GetCurrentPlayer() const;
 
+    void ClearGrid();
 
     // Search Operations
     Elevator* HasElevator(const CellPosition& pos) const;	// Checks if CellPosition has an Elevator. Returns pointer if Elevator, or NULL if not

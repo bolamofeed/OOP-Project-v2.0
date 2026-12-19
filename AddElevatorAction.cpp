@@ -17,6 +17,7 @@ AddElevatorAction::~AddElevatorAction()
 void AddElevatorAction::CancelAction()
 {
     Grid* pGrid = pManager->GetGrid();
+    pGrid->GetOutput()->Delete_Cancel();
     pGrid->PrintErrorMessage("Add Elevator action cancelled. Click to continue...");
     pGrid->GetOutput()->ClearStatusBar();
 }
@@ -89,6 +90,7 @@ void AddElevatorAction::ReadActionParameters()
     Input* pIn = pGrid->GetInput();
     // 1. Read a correct source cell position
     pOut->PrintMessage("New Elevator: Click on its Source Cell...");
+    pOut->Create_Cancel();
     CellPosition pos;
     getValidCell(pos,false);
     
@@ -126,6 +128,7 @@ void AddElevatorAction::ReadActionParameters()
     }
 
     // Clear status bar after reading inputs
+    pOut->Delete_Cancel();
     pOut->ClearStatusBar();
 }
 

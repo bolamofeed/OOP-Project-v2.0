@@ -19,6 +19,7 @@ AddCardAction::~AddCardAction()
 }
 void AddCardAction::CancelAction() {
 	Grid* pGrid = pManager->GetGrid();
+	pGrid->GetOutput()->Delete_Cancel();
 	pGrid->PrintErrorMessage("Add Card action is cancelled. Click to continue...");
 	pGrid->GetOutput()->ClearStatusBar();
 }
@@ -93,6 +94,7 @@ void AddCardAction::ReadActionParameters()
 	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
+	pOut->Create_Cancel();
 
 	getValidCell(cardPosition);
 	if (!cardPosition.IsValidCell())
@@ -100,12 +102,14 @@ void AddCardAction::ReadActionParameters()
 		return;
 	}
 
+	pOut->Delete_Cancel();
 	pOut->PrintMessage("Type a card number (1 - 13)");
 	cardNumber = pIn->GetInteger(pOut);
 
 	while (cardNumber < 1 || cardNumber > 13)
 	{
 		pGrid->PrintErrorMessage("Error: Invalid card number! Enter a number between 1 and 13. Click to continue...");
+		
 		pOut->PrintMessage("Type a card number (1 - 13)");
 		cardNumber = pIn->GetInteger(pOut);
 	}

@@ -22,6 +22,7 @@ void AddCardAction::getValidCell(CellPosition& pos)
 
 
 	bool valid = false;
+	pOut->PrintMessage("Click on a cell to place the card, or press Cancel...");
 	while (!valid)
 	{
 		int x = -1; int y = -1;
@@ -33,9 +34,27 @@ void AddCardAction::getValidCell(CellPosition& pos)
 		}
 		CellPosition p(x, y);
 		pos = p;
+		if (!pos.IsValidCell()) {
+			pGrid->PrintErrorMessage("Error: Card cannot be placed out of the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
+		}
 
+		if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99) {
+			pGrid->PrintErrorMessage("Error: Card cannot be placed in this cell! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
+		}
+		if (pGrid->HasElevator(pos)) {
 
+			pGrid->PrintErrorMessage("Error: Card cannot be placed as the cell has an elevator! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
+		}
+		if (pGrid->HasCard(pos)) {
 
+			pGrid->PrintErrorMessage("Error: Card cannot be placed as there is another card in the cell! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
+		}
+
+		valid = true;
 
 	}
 

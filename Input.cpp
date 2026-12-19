@@ -137,7 +137,7 @@ CellPosition Input::GetCellClicked() const
 		
 
 }
-//new complete the function according to your cancel icon place
+//new complete the function according to your cancel icon place:DONE
 bool IsCancel(int x, int y)
 {
 

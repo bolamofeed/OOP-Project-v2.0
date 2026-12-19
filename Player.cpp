@@ -65,8 +65,6 @@ void Player::Draw(Output* pOut) const
 
 void Player::ClearDrawing(Output* pOut) const
 {
-	//color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
-	
 		if (pCell->HasCard())
 		{
 			pCell->HasCard()->Draw(pOut);
@@ -75,10 +73,7 @@ void Player::ClearDrawing(Output* pOut) const
 		{
 			pOut->DrawCell(pCell->GetCellPosition(), -1);
 		}
-	
-	
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
-
 }
 
 // ====== Game Functions ======

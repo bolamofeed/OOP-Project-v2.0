@@ -16,4 +16,5 @@ public:
 
     virtual void Save(ofstream & OutFile) override;
     virtual void Load(ifstream & InFile) override;
+    void Draw(Output* pOut) const;
 };

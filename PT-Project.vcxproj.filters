@@ -184,6 +184,19 @@
     <ClCompile Include="CellPosition.cpp">
       <Filter>GUIClasses</Filter>
     </ClCompile>
+    <ClCompile Include="CardFour.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardThree.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardTwo.cpp">
+    <ClCompile Include="CardFive.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardSix.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -296,6 +309,19 @@
     </ClInclude>
     <ClInclude Include="CellPosition.h">
       <Filter>GUIClasses</Filter>
+    </ClInclude>
+    <ClInclude Include="CardFour.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardThree.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardTwo.h">
+    <ClInclude Include="CardFive.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardSix.h">
+      <Filter>Cards</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

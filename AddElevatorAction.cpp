@@ -75,7 +75,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
 
 
 
-//TODO complete the function
+//TODO complete the function :DONE
 void AddElevatorAction::ReadActionParameters()
 
 {    // Get pointers to Input / Output interfaces from Grid
@@ -114,6 +114,7 @@ void AddElevatorAction::ReadActionParameters()
         CellPosition targetPos;
         getValidCell(targetPos,true);
         if (!targetPos.IsValidCell()) {
+            actualNumberOftargetPositions = 0;
             return;
         }
         targetPositions[i]=targetPos;
@@ -128,7 +129,9 @@ void AddElevatorAction::Execute()
 {
     // 1. Read parameters first
     ReadActionParameters();
-
+    if (actualNumberOftargetPositions == 0) {
+        return;
+    }
 
     // 2. Create Source Elevator object and Target Elevator objects with parameters read
     Elevator* pSourceElevator = new Elevator(startPos);

@@ -199,6 +199,15 @@
     <ClCompile Include="CardTwo.cpp">
       <Filter>Cards</Filter>
     </ClCompile>
+    <ClCompile Include="ToDesignModeAction.cpp">
+      <Filter>Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="OpenGridAction.cpp">
+      <Filter>Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="InputDiceValue.cpp">
+      <Filter>Actions</Filter>
+    </ClCompile>
     <ClCompile Include="NewGameAction.cpp" />
     <ClCompile Include="SaveGridAction.cpp" />
   </ItemGroup>
@@ -329,13 +338,18 @@
     <ClInclude Include="CardTwo.h">
       <Filter>Cards</Filter>
     </ClInclude>
+    <ClInclude Include="ToDesignModeAction.h">
+      <Filter>Actions</Filter>
     <ClInclude Include="NewGameAction.h" />
     <ClInclude Include="SaveGridAction.h" />
     <ClInclude Include="CardThree.h">
       <Filter>Cards</Filter>
     </ClInclude>
-    <ClInclude Include="CardTwo.h">
-      <Filter>Cards</Filter>
+    <ClInclude Include="OpenGridAction.h">
+      <Filter>Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="InputDiceValue.h">
+      <Filter>Actions</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

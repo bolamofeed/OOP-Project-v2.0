@@ -39,8 +39,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
             CancelAction();
             return;
         }
-        CellPosition p(x, y);
-        pos = p;
+        pos = CellPosition::GetCellPositionFromXY(x, y);
     
         //General Validation
         if (!pos.IsValidCell())

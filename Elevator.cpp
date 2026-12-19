@@ -94,7 +94,7 @@ int Elevator::getActualNumofConnectedElevators() const
     return actualNumofConnectedElevators;
 }
 
-const Cell** Elevator::getTargetElevatorsCells() const
+const Cell* const* Elevator::getTargetElevatorsCells() const
 {
     return targetElevatorsCells;
 }
@@ -113,4 +113,21 @@ void Elevator::Save(ofstream& OutFile) {
 
 void Elevator::Load(ifstream& InFile) {
     InFile >> actualNumofConnectedElevators;
+}
+void Elevator::AddTargetElevatorCell(Cell* c)
+{
+    if (c == NULL || c == gameObjectCell)
+        return;
+
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        if (targetElevatorsCells[i] == c)
+            return;
+    }
+
+    if (actualNumofConnectedElevators < 4)
+    {
+        targetElevatorsCells[actualNumofConnectedElevators] = c;
+        actualNumofConnectedElevators++;
+    }
 }

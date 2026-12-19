@@ -17,6 +17,11 @@ AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 AddCardAction::~AddCardAction()
 {
 }
+void AddCardAction::CancelAction() {
+	Grid* pGrid = pManager->GetGrid();
+	pGrid->PrintErrorMessage("Add Card action is cancelled. Click to continue...");
+	pGrid->GetOutput()->ClearStatusBar();
+}
 //Complete the function with all Card validation : DONE
 void AddCardAction::getValidCell(CellPosition& pos)
 {
@@ -168,3 +173,4 @@ void AddCardAction::Execute()
 	// Here, the card is created and added to the GameObject of its Cell, so we finished executing the AddCardAction
 
 }
+

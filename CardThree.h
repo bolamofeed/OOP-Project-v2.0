@@ -5,7 +5,7 @@
 // CardThree Summary: Deducts coins from the passing GridRunner's wallet.
 class CardThree : public Card
 {
-    int turnCount; // Amount of coins to decrease
+    int turnCount; 
 
 public:
     CardThree(const CellPosition& pos);

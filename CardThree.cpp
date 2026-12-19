@@ -8,28 +8,13 @@ CardThree::~CardThree()
 {
 }
 
-void CardThree::ReadCardParameters(Grid* pGrid)
-{
-    Input* pIn = pGrid->GetInput();
-    Output* pOut = pGrid->GetOutput();
-
-    pOut->PrintMessage("New CardThree: Enter amount of coins to deduct from landing player...");
-    turnCount = pIn->GetInteger(pOut);
-
-    while (turnCount <= 0)
-    {
-        pOut->PrintMessage("Invalid amount! Enter a positive integer value...");
-        turnCount = pIn->GetInteger(pOut);
-    }
-
-    pOut->ClearStatusBar();
-}
+void CardThree::ReadCardParameters(Grid* pGrid) {}
 
 void CardThree::Apply(Grid* pGrid, Player* pPlayer)
 {
     pGrid->PrintErrorMessage("You have reached Card 3. Click to continue ...");
     int turnCount = pPlayer->GetTurnCount();
-    pPlayer->SetWallet(turnCount - 2);
+    pPlayer->SetTurnCount(turnCount - 2);//TODO : 3ayzen n3raf function f el player tzbat el ban bta3 el doren 
     pGrid->PrintErrorMessage("Card 3 executed: Deducted 2 Turns from your Turns.");
 }
 

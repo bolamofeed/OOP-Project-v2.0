@@ -1,10 +1,12 @@
 #include "Player.h"
 
 #include "GameObject.h"
+#include"Card.h"
 
 
-Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerNum(playerNum)
+Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100),playerNum(playerNum),justRolledDiceNum(0)
 {
+	
 	this->pCell = pCell;
 	this->turnCount = 0;
 
@@ -53,6 +55,8 @@ int Player::GetTurnCount() const
 void Player::Draw(Output* pOut) const
 {
 	color playerColor = UI.PlayerColors[playerNum];
+	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
+	
 
 
 	///TODO: use the appropriate output function to draw the player with "playerColor"
@@ -61,7 +65,16 @@ void Player::Draw(Output* pOut) const
 
 void Player::ClearDrawing(Output* pOut) const
 {
-	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
+	//color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
+	
+		if (pCell->HasCard())
+		{
+			pCell->HasCard()->Draw(pOut);
+		}
+		else
+		{
+			pOut->DrawCell(pCell->GetCellPosition(), -1);
+		}
 	
 	
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)

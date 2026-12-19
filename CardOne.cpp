@@ -1,6 +1,6 @@
 #include "CardOne.h"
 
-CardOne::CardOne(const CellPosition & pos) : Card(pos), walletAmount(0)
+CardOne::CardOne(const CellPosition & pos) : Card(pos,1), walletAmount(0)
 {
   
 }

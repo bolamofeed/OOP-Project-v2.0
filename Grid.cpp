@@ -119,7 +119,7 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 
 Elevator* Grid::GetNextElevator(const CellPosition & position)
 {
-    int startH = position.HCell();
+    int startH = position.HCell() +1; //+1 3lashan yebda2 mn el row eli fo2eh
     for (int i = position.VCell(); i >= 0; i--)
     {
         for (int j = startH; j < NumHorizontalCells; j++)

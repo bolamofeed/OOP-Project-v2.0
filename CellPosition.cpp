@@ -7,14 +7,15 @@ CellPosition::CellPosition ()
 	hCell = -1; 
 }
 
-CellPosition::CellPosition (int v, int h)
-{ 
-	vCell = -1; 
-	hCell = -1; 
+//CellPosition::CellPosition(int v, int h) // old contsructor msh hnst5dmo
+//{ 
+//	vCell = -1; 
+//	hCell = -1; 
+//
+//	SetVCell(v);
+//	SetHCell(h);
+//}
 
-	SetVCell(v);
-	SetHCell(h);
-}
 //new
 CellPosition::CellPosition(int x, int y)
 {

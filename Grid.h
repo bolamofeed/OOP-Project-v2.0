@@ -45,7 +45,9 @@ public:
     void SetEndGame(bool endGame);
     bool GetEndGame() const;
 
-    ///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
+    ///TODO:DONE add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
+    Player* GetPlayerFromIndex(int playerNum) const;
+    void ResetCurrentPlayer();
 
     void AdvanceCurrentPlayer();
     Player* GetCurrentPlayer() const;

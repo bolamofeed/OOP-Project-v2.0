@@ -21,6 +21,7 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
         PlayerList[i] = new Player(CellList[NumVerticalCells - 1][0], i);
         PlayerList[i]->Draw(pOut);
     }
+    UpdateInterface();
 }
 
 Cell* Grid::AddObjectToCell(GameObject * pNewObject)

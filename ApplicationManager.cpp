@@ -7,6 +7,10 @@
 #include "NewGameAction.h"
 #include"SaveGridAction.h"
 
+#include "ToDesignModeAction.h"
+#include "OpenGridAction.h"
+#include "InputDiceValue.h"
+#include"RollDiceAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -67,7 +71,16 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pAct = new NewGameAction(this);
         break;
     case TO_DESIGN_MODE:
-        pOut->CreateDesignModeToolBar();
+        pAct = new ToDesignModeAction(this);
+        break;
+    case OPEN_GRID:
+        pAct = new OpenGridAction(this);
+        break;
+    case INPUT_DICE_VALUE:
+        pAct = new InputDiceValue(this);
+        break;
+    case ROLL_DICE:
+        pAct = new RollDiceAction(this);
         break;
     case SAVE_GRID:
         pAct = new SaveGridAction(this);

@@ -6,7 +6,7 @@
 class Player
 {
 	Cell * pCell;		   // pointer to the current Cell of the player
-
+	int skipTurns;
 	const int playerNum;   // the player number (from 0 to MaxPlayerCount-1)
 	                       // player number does NOT change after construction (const.)
 
@@ -20,7 +20,8 @@ class Player
 public:
 
 	Player(Cell * pCell, int playerNum); // Constructor making any needed initializations
-
+	void SetSkipTurns(int count);
+	int GetSkipTurns() const;
 	// ====== Setters and Getters ======
 
 	void SetCell(Cell * cell);		// A setter for the pCell

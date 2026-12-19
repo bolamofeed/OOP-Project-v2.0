@@ -13,5 +13,5 @@ public:
     Card(const CellPosition & pos,int num);
     virtual ~Card();
     virtual void ReadCardParameters(Grid * pGrid);
-   virtual void Draw(Output* pOut) const;
+   virtual void Draw(Output* pOut) const = 0;
 };

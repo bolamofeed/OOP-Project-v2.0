@@ -8,3 +8,4 @@ Card::~Card()
 {
 }
 
+void Card::ReadCardParameters(Grid* pGrid){}

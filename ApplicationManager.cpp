@@ -6,6 +6,8 @@
 #include "AddCardAction.h"
 
 #include "ToDesignModeAction.h"
+#include "OpenGridAction.h"
+#include "InputDiceValue.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -65,7 +67,12 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     case TO_DESIGN_MODE:
         pAct = new ToDesignModeAction(this);
         break;
-
+    case OPEN_GRID:
+        pAct = new OpenGridAction(this);
+        break;
+    case INPUT_DICE_VALUE:
+        pAct = new InputDiceValue(this);
+        break;
     case EXIT:
         break;
 

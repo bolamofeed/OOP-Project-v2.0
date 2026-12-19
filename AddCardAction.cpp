@@ -12,7 +12,7 @@ AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 AddCardAction::~AddCardAction()
 {
 }
-//Complete the function with all Card validation
+//Complete the function with all Card validation : DONE
 void AddCardAction::getValidCell(CellPosition& pos)
 {
 	// Get pointers to Input / Output interfaces from Grid
@@ -27,28 +27,33 @@ void AddCardAction::getValidCell(CellPosition& pos)
 	{
 		int x = -1; int y = -1;
 		pIn->GetPointClicked(x, y);
+		CellPosition p(x, y);
+		pos = p;
 		if (pIn->IsCancel(x, y))
 		{
+			
 			CancelAction();
 			return;
 		}
-		CellPosition p(x, y);
-		pos = p;
+		
 		if (!pos.IsValidCell()) {
 			pGrid->PrintErrorMessage("Error: Card cannot be placed out of the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
 			continue;
 		}
 
-		if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99) {
+		if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99) //checks lw el cell 1 or 99
+		{
 			pGrid->PrintErrorMessage("Error: Card cannot be placed in this cell! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
 			continue;
 		}
-		if (pGrid->HasElevator(pos)) {
+		if (pGrid->HasElevator(pos)) //checks if there is an elivator
+		{
 
 			pGrid->PrintErrorMessage("Error: Card cannot be placed as the cell has an elevator! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
 			continue;
 		}
-		if (pGrid->HasCard(pos)) {
+		if (pGrid->HasCard(pos)) //checks if there is a card 
+		{
 
 			pGrid->PrintErrorMessage("Error: Card cannot be placed as there is another card in the cell! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
 			continue;
@@ -60,22 +65,43 @@ void AddCardAction::getValidCell(CellPosition& pos)
 
 
 }
-void AddCardAction::ReadActionParameters() 
-{	
-
+void AddCardAction::ReadActionParameters()
+{
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 
 
 	// == Here are some guideline steps (numbered below) to implement this function ==
 
 	// 1- Get a Pointer to the Input / Output Interfaces
-	
+
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
-	
-	
+
+
 	// 3- Read a correct "cardNumber" parameter and set its data member
 
 	// 4- Clear status bar
+
+	Grid* pGrid = pManager->GetGrid();
+	Output* pOut = pGrid->GetOutput();
+	Input* pIn = pGrid->GetInput();
+
+	getValidCell(cardPosition);
+	if (!cardPosition.IsValidCell())
+	{
+		return;
+	}
+
+	pOut->PrintMessage("Type a card number (1 - 13)");
+	cardNumber = pIn->GetInteger(pOut);
+
+	while (cardNumber < 1 || cardNumber > 13)
+	{
+		pGrid->PrintErrorMessage("Error: Invalid card number! Enter a number between 1 and 13. Click to continue...");
+		pOut->PrintMessage("Type a card number (1 - 13)");
+		cardNumber = pIn->GetInteger(pOut);
+	}
+
+	pOut->ClearStatusBar();
 }
 
 void AddCardAction::Execute() 

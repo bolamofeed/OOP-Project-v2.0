@@ -1,10 +1,10 @@
 #pragma once
 #include "Action.h"
 #include <string>
-
+using namespace std;
 class OpenGridAction : public Action
 {
-	std::string fileName;
+	string fileName;
 
 public:
 	OpenGridAction(ApplicationManager* pApp);

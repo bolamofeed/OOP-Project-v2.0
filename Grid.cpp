@@ -50,12 +50,18 @@ void Grid::RemoveObjectFromCell(const CellPosition & pos)
     }
 }
 
-void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
+void Grid::UpdatePlayerCell(Player* player, const CellPosition& newPosition)
 {
     player->ClearDrawing(pOut);
     Cell* newCell = CellList[newPosition.VCell()][newPosition.HCell()];
     player->SetCell(newCell);
-    player->Draw(pOut);
+    for (int i = 0; i < NumVerticalCells; i++)
+        for (int j = 0; j < NumHorizontalCells; j++) {
+            CellList[i][j]->DrawElevator(pOut);
+        }
+    for (int i = 0; i < MaxPlayerCount; i++) {
+        PlayerList[i]->Draw(pOut);
+    }      
 }
 
 Input* Grid::GetInput() const { return pIn; }

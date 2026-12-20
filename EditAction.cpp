@@ -15,7 +15,7 @@ void EditAction::ReadActionParameters()
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 
-	pOut->PrintMessage("Click on the card you want to edit...");
+	pOut->PrintMessage("Click on the card you want to edit..."); //B2OF 3LA EL CARD ELY 3AYZ A3MELO EDIT LW YNF3 "ELY LEH PARAMETERS "
 	cardPos = pIn->GetCellClicked();
 	pOut->ClearStatusBar();
 }
@@ -26,14 +26,14 @@ void EditAction::Execute()
 
 	Grid* pGrid = pManager->GetGrid();
 
-	if (!cardPos.IsValidCell())
+	if (!cardPos.IsValidCell()) //CHECK LW M4 VALID
 	{
 		pGrid->PrintErrorMessage("Error: Invalid cell! Click to continue...");
 		return;
 	}
 
-	Card* pCard = dynamic_cast<Card*>(pGrid->GetGameObject(cardPos));
-	if (!pCard)
+	Card* pCard = dynamic_cast<Card*>(pGrid->GetGameObject(cardPos)); //DYNAMIC CAST MN GAMEOBJECT LE CARD
+	if (!pCard) // LW EL pCARD = NULL
 	{
 		pGrid->PrintErrorMessage("Error: The selected cell does not contain a card! Click to continue...");
 		return;

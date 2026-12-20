@@ -32,7 +32,7 @@ void OpenGridAction::Execute()
 	ReadActionParameters();
 
 	if (fileName.empty())
-		return;
+		return;    // lw dost enter mn8er m akteb 7aga
 
 	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
@@ -40,13 +40,13 @@ void OpenGridAction::Execute()
 	ifstream InFile(fileName);
 	if (!InFile.is_open())
 	{
-		pGrid->PrintErrorMessage("Error: Can't open file! Click to continue...");
+		pGrid->PrintErrorMessage("Error: Can't open file! Click to continue..."); //lw m3rf4 yfta7 a3mel return
 		return;
 	}
 
-	pGrid->ClearGrid();
+	pGrid->ClearGrid(); //bmsa7 ely kan mwgod 34an nbda2 3la ndafa
 
-	//ba5od3dad el elevators
+	//ba5od 3dad el elevators
 	int NumberOfElevators = 0;
 	if (!(InFile >> NumberOfElevators) || NumberOfElevators < 0)
 	{
@@ -83,10 +83,10 @@ void OpenGridAction::Execute()
 		for (int j = 0; j < TargetElevatorsNum; j++)
 		{
 			int TargetCellNum = 0;
-			if (!(InFile >> TargetCellNum))
+			if (!(InFile >> TargetCellNum)) //BA5OD RKAM EL CELL ELY FIHA EL TARGET ELEVATOR
 				break;
 
-			if (TargetCellNum < 1 || TargetCellNum > 99)
+			if (TargetCellNum < 1 || TargetCellNum > 99) //34AN EL LOGIC
 				continue;
 
 			if (elevatorCells[TargetCellNum] == nullptr)
@@ -102,7 +102,7 @@ void OpenGridAction::Execute()
 		}
 	}
 
-	int NumberOfCards = 0;
+	int NumberOfCards = 0; // Badef el cards
 	if (!(InFile >> NumberOfCards) || NumberOfCards < 0)
 		NumberOfCards = 0;
 
@@ -115,7 +115,7 @@ void OpenGridAction::Execute()
 		CellPosition pos(cellNum);
 		Card* pCard = nullptr;
 
-		switch (cardNum)
+		switch (cardNum) // cases ll cards 
 		{
 		case 1: pCard = new CardOne(pos); break;
 		case 2: pCard = new CardTwo(pos); break;

@@ -8,7 +8,7 @@
 
 Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(0), Clipboard(NULL), endGame(false)
 {
-    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    for (int i = NumVerticalCells - 1; i >= 0; i--) //3lashan ncreate el cells
     {
         for (int j = 0; j < NumHorizontalCells; j++)
         {
@@ -16,18 +16,18 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
         }
     }
 
-    for (int i = 0; i < MaxPlayerCount; i++)
+    for (int i = 0; i < MaxPlayerCount; i++) //3lashan ncreate el players
     {
         PlayerList[i] = new Player(CellList[NumVerticalCells - 1][0], i);
         PlayerList[i]->Draw(pOut);
     }
-    UpdateInterface();
+    UpdateInterface(); //btersem el grid kolaha l awel mara
 }
 
 Cell* Grid::AddObjectToCell(GameObject * pNewObject)
 {
     if (pNewObject == NULL)
-        return NULL; //byetcheck law el object fi cell
+        return NULL; //byetcheck law fi object(card aw elevator) asasan
 
     CellPosition pos = pNewObject->GetPosition();
     if (!pos.IsValidCell())
@@ -44,22 +44,28 @@ Cell* Grid::AddObjectToCell(GameObject * pNewObject)
 
 void Grid::RemoveObjectFromCell(const CellPosition & pos)
 {
-    if (pos.IsValidCell())
+    if (pos.IsValidCell()) //check law el cell di tmam gowa el grid
     {
-        CellList[pos.VCell()][pos.HCell()]->SetGameObject(NULL);
+        CellList[pos.VCell()][pos.HCell()]->SetGameObject(NULL); //btfind el cell w bt5aly el object pointer Null
     }
 }
 
 void Grid::UpdatePlayerCell(Player* player, const CellPosition& newPosition)
 {
-    player->ClearDrawing(pOut);
-    Cell* newCell = CellList[newPosition.VCell()][newPosition.HCell()];
-    player->SetCell(newCell);
+    if (player == NULL || !newPosition.IsValidCell())
+        return; //law missing player aw el cell msh fi el grid
+
+    player->ClearDrawing(pOut); //sheel el player mn el cell 3an taree2 enaha bteresem cell/card fo2 el player
+    
+    Cell* newCell = CellList[newPosition.VCell()][newPosition.HCell()]; 
+    player->SetCell(newCell); //find the new cell w bt5aly player ypoint at it
+    
     for (int i = 0; i < NumVerticalCells; i++)
         for (int j = 0; j < NumHorizontalCells; j++) {
-            CellList[i][j]->DrawElevator(pOut);
+            CellList[i][j]->DrawElevator(pOut); //erasing eli 7asal fi el first line momken yemsa7 elevator fa ersemo tany
         }
-    for (int i = 0; i < MaxPlayerCount; i++) {
+
+    for (int i = 0; i < MaxPlayerCount; i++) { //draw el players tany on top
         PlayerList[i]->Draw(pOut);
     }      
 }
@@ -75,7 +81,7 @@ bool Grid::GetEndGame() const { return endGame; }
 
 void Grid::AdvanceCurrentPlayer()
 {
-    currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount;
+    currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount; //bt2olak meen next player (turn)
 }
 
 Player* Grid::GetCurrentPlayer() const
@@ -97,7 +103,7 @@ void Grid::ClearGrid() {
         for (int j = 0; j < NumHorizontalCells; j++) {
             GameObject* pObj = CellList[i][j]->GetGameObject();
             if (pObj != NULL) {
-                delete pObj;
+                delete pObj; //fady kol 7aga w delete kol 7aga
                 CellList[i][j]->SetGameObject(NULL);
             }
         }
@@ -153,12 +159,12 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 Elevator* Grid::GetNextElevator(const CellPosition & position)
 {
     int startH = position.HCell() +1; //+1 3lashan yebda2 mn el row eli fo2eh
-    for (int i = position.VCell(); i >= 0; i--)
+    for (int i = position.VCell(); i >= 0; i--) //scans l7ad row 0 fo2
     {
-        for (int j = startH; j < NumHorizontalCells; j++)
+        for (int j = startH; j < NumHorizontalCells; j++) //scans l7ad a5er row right
         {
             GameObject* pObj = CellList[i][j]->GetGameObject();
-            Elevator* pElevator = dynamic_cast<Elevator*>(pObj);
+            Elevator* pElevator = dynamic_cast<Elevator*>(pObj); //check law el pObj Elevator
             if (pElevator) return pElevator;
         }
         startH = 0;
@@ -224,9 +230,9 @@ GameObject* Grid::GetGameObject(const CellPosition& position)
 Grid::~Grid()
 {
     
-    ClearGrid();
+    ClearGrid(); //delete el game objects
 
-    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    for (int i = NumVerticalCells - 1; i >= 0; i--) //delete el cells
     {
         for (int j = 0; j < NumHorizontalCells; j++)
         {
@@ -234,7 +240,7 @@ Grid::~Grid()
         }
     }
 
-    for (int i = 0; i < MaxPlayerCount; i++)
+    for (int i = 0; i < MaxPlayerCount; i++) //delete el players
     {
         delete PlayerList[i];
     }

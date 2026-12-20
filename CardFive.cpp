@@ -8,8 +8,9 @@ void CardFive::ReadCardParameters(Grid* pGrid) {
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
     pOut->PrintMessage("New CardFive: Enter the steps count to move the landing player with");
-    stepCount = pIn->GetInteger(pOut);
-    while (stepCount <= 0) {
+    stepCount = pIn->GetInteger(pOut); //bya5od input mn el user eh el steps zy yzwdo
+    while (stepCount <= 0) //mynf3sh el steps negative fa yfdl ytl3lo error l7d ma yd5l rkm positive
+    {
         pOut->PrintMessage("Invalid number! Enter a positive integer value...");
         stepCount = pIn->GetInteger(pOut);
     }

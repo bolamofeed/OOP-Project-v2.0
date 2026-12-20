@@ -11,22 +11,23 @@ void SaveGridAction::ReadActionParameters() {
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 	pOut->PrintMessage("Enter filename to save grid : ");
-	filename = pIn->GetSrting(pOut);
+	filename = pIn->GetSrting(pOut); //bya5od esm el file mn el user
 }
 void SaveGridAction::Execute() {
 	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 
-	ReadActionParameters();
-	std::ofstream OutFile(filename);
-	if (!OutFile.is_open()) {
+	ReadActionParameters(); //byndh el function ashan ye2ra esm el file
+	std::ofstream OutFile(filename); //object mn el ofstream ashan nktb feh el grid
+	if (!OutFile.is_open()) //bycheck lw el file el sa7 mafto7 
+	{
 		pGrid->PrintErrorMessage("Error: Could not open file for saving. Click to continue...");
 		return;
 	}
 	int numElevators = 0;
 	int numCards = 0;
 
-	for (int i = 0; i < NumVerticalCells; i++)
+	for (int i = 0; i < NumVerticalCells; i++) //by3d el elevators w el cards ashan ytb3hom zy ely fl document
 	{
 		for (int j = 0; j < NumHorizontalCells; j++)
 		{

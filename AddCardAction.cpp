@@ -39,14 +39,15 @@ void AddCardAction::getValidCell(CellPosition& pos)
 		int x = -1; int y = -1;
 		pIn->GetPointClicked(x, y);
 		pos = CellPosition::GetCellPositionFromXY(x, y);
-		if (pIn->IsCancel(x, y))
+		if (pIn->IsCancel(x, y))  // lw cancel hy return w msh hy3ml haga
 		{
 			CancelAction();
 			pos = CellPosition();
 			return;
 		}
 		
-		if (!pos.IsValidCell()) {
+		if (!pos.IsValidCell()) 
+		{
 			pGrid->PrintErrorMessage("Error: Card cannot be placed out of the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
 			continue;
 		}
@@ -94,7 +95,7 @@ void AddCardAction::ReadActionParameters()
 	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
-	pOut->Create_Cancel();
+	pOut->Create_Cancel(); // btzhr ashan lw ayez a cancel fl execute
 
 	getValidCell(cardPosition);
 	if (!cardPosition.IsValidCell())
@@ -106,7 +107,7 @@ void AddCardAction::ReadActionParameters()
 	pOut->PrintMessage("Type a card number (1 - 13)");
 	cardNumber = pIn->GetInteger(pOut);
 
-	while (cardNumber < 1 || cardNumber > 13)
+	while (cardNumber < 1 || cardNumber > 13) // ashan range el cards mn 1-13
 	{
 		pGrid->PrintErrorMessage("Error: Invalid card number! Enter a number between 1 and 13. Click to continue...");
 		
@@ -127,14 +128,17 @@ void AddCardAction::Execute()
 	// == Here are some guideline steps (numbered below) to implement this function ==
 
 	// 1- The first line of any Action Execution is to read its parameter first
-	ReadActionParameters();
-	if (!cardPosition.IsValidCell()) {
+
+
+	ReadActionParameters(); // bya5od el action mn el user
+	if (!cardPosition.IsValidCell())  // not valid msh hy execute
+	{
 		return;
 	}
 	
 	// 2- Switch case on cardNumber data member and create the appropriate card object type
 	Card * pCard = NULL; // will point to the card object type
-	switch (cardNumber)
+	switch (cardNumber)  // bya5od mn 1 l 6 
 	{
 	case 1:
 		pCard = new CardOne(cardPosition);

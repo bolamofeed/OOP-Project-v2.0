@@ -91,12 +91,12 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	turnCount++;
 
 	// 2- Check the turnCount to know if the wallet recharge turn comes (recharge wallet instead of move)
-	if (turnCount >= 4) {
+	if (turnCount % 4 == 0) {
 		int new_wallet = wallet + 10 * diceNumber;
 		SetWallet(new_wallet);
 		SetTurnCount(0);
 		if (skipTurns > 0) {
-			skipTurns--; // The recharge turn also counts as a lost execution turn
+			skipTurns--; // by2ll el skip bta3o fl roll dice akno et7sb dor
 		}
 		return;
 	}
@@ -132,10 +132,7 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	// 7- Check if the player reached the end cell
 	CellPosition finalPos = pCell->GetCellPosition();
 	stepCount = finalPos.GetCellNum();
-	if (stepCount == 99)
-	{
-		pGrid->SetEndGame(true);
-	}
+	
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const

@@ -13,7 +13,7 @@ void ToDesignModeAction::ReadActionParameters() {
 }
 void ToDesignModeAction::Execute() {
 	Grid* pGrid = pManager->GetGrid();
-	Output* pOut = pGrid->GetOutput();
+	Output* pOut = pGrid->GetOutput();   //34an n3mel print w updatye el status bar
 
 	pOut->CreateDesignModeToolBar();   // bn8yr el plaeyr tool bar l design tool bar
 

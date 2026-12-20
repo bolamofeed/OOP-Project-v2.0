@@ -15,7 +15,7 @@ void CardFour::Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->PrintErrorMessage("You have reached Card 4: You get an extra turn! Click to continue ...");
 	for (int i = 0; i < MaxPlayerCount - 1; i++)
 	{
-		pGrid->AdvanceCurrentPlayer();
+		pGrid->AdvanceCurrentPlayer(); //skip eldor bta3 ba2y el players w arg3 lel kan byl3ab delwa2ty
 	}
 }
 

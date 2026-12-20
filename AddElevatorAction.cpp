@@ -29,12 +29,12 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
     Output* pOut = pGrid->GetOutput();
     Input* pIn = pGrid->GetInput();
     bool valid = false;
-    while (!valid)
+    while (!valid)// BAD5OL EL LOOP L7D M ALA2Y KEMA S7
     {
 
         int x = -1; int y = -1;
         pIn->GetPointClicked(x,y);
-        if (pIn->IsCancel(x,y))
+        if (pIn->IsCancel(x,y))   //CHECK LW DOST CANCEL
         {
             pos = CellPosition();
             CancelAction();
@@ -52,7 +52,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         //Validation of target the same start cell
         if (isTargetCellElevator)
         {
-            // Target Validation: Cannot target itself
+            // Target Validation: Cannot target itself   // MYNF34 ATNEN 3LA B3D
             if (startPos.GetCellNum() == pos.GetCellNum()) {
                 pGrid->PrintErrorMessage("Error: Elevator cannot target its own source cell! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
                 continue;
@@ -102,7 +102,7 @@ void AddElevatorAction::ReadActionParameters()
     pOut->PrintMessage("Enter number of connected target exit elevators (1 to 4):");
     int numTargets = 0;
     bool valid = false;
-    while (!valid)
+    while (!valid)   //BGEB VALUE MAZBOTA L3DAD EL ELEVATORS
     {
        
         numTargets= pIn->GetInteger(pOut);
@@ -115,7 +115,7 @@ void AddElevatorAction::ReadActionParameters()
     }
   
     // 3. Read a correct target cell position for each elevator
-    for (int i = 0; i < numTargets; ++i)
+    for (int i = 0; i < numTargets; ++i)   //BGEB EL MKAN BTA3 EL TARGETS
     {
         pOut->PrintMessage("Click on Target Exit Elevator #" + to_string(i + 1) + "...");
         CellPosition targetPos;

@@ -27,7 +27,7 @@ CellPosition CellPosition::GetCellPositionFromXY(int x, int y)
 	}
 	return pos;
 }
-
+//============================4ELNA EL CONSTRUCTOR EL GDED W BADELNAH B STATIC FUNCTION=============================
 //new
 //CellPosition::CellPosition(int x, int y)
 //{
@@ -42,17 +42,17 @@ CellPosition CellPosition::GetCellPositionFromXY(int x, int y)
 //	}
 //}
 //new
-CellPosition::CellPosition(const CellPosition& other)
+CellPosition::CellPosition(const CellPosition& other)  //COPY CONSTRUCTOR
 {
 	this->SetHCell(other.hCell);
 	this->SetVCell(other.vCell);
 }
-
-CellPosition::CellPosition (int cellNum)
+ 
+CellPosition::CellPosition (int cellNum)  // CONSTRUCTOR B EL CELL NUMBER
 {
 	(*this) = GetCellPositionFromNum(cellNum);
 }
-
+//============SETTERS LEL DATA MEMBERS=======================
 //TODO:DONE
 bool CellPosition::SetVCell(int v) 
 {
@@ -77,7 +77,7 @@ bool CellPosition::SetHCell(int h)
 	
 	
 }
-
+//==============GETTERS LEL DATA MEM.===================
 int CellPosition::VCell() const 
 {
 	return vCell;
@@ -87,10 +87,10 @@ int CellPosition::HCell() const
 {
 	return hCell;
 }
-
+//==================FUNCTIONS===================
 //TODO:DONE
 
-bool CellPosition::IsValidCell() const 
+bool CellPosition::IsValidCell() const //BY4OF EL CELL F EL GRID WLA LA
 {
 	if(vCell>=0&&vCell<=8&&hCell>=0&&hCell<=10)
 	return true;

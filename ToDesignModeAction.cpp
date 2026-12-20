@@ -4,6 +4,7 @@
 #include "Output.h"
 #include "ApplicationManager.h"
 #include "Player.h"
+#include"NewGameAction.h"
 ToDesignModeAction::ToDesignModeAction(ApplicationManager* pApp): Action(pApp) {
 
 }
@@ -13,14 +14,15 @@ void ToDesignModeAction::ReadActionParameters() {
 void ToDesignModeAction::Execute() {
 	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
-	pOut->CreateDesignModeToolBar();
-	Player* pPlayer;
-	pGrid->SetEndGame(true);
-	for (int i = 0; i <MaxPlayerCount ;i++) {
-		pPlayer = pGrid->GetPlayerFromIndex(i);
-		pPlayer->ClearDrawing(pOut);
-	}
-	pGrid->UpdateInterface();
+
+	pOut->CreateDesignModeToolBar();   // bn8yr el plaeyr tool bar l design tool bar
+
+	NewGameAction newGame(pManager);   // aknha new game
+	newGame.Execute();
+
+	pGrid->SetEndGame(true);           
+	pOut->ClearStatusBar();
+
 }
 ToDesignModeAction::~ToDesignModeAction()
 {
